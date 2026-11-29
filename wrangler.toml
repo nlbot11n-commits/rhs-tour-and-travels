@@ -10,5 +10,5 @@ not_found_handling = "single-page-application"
 [[d1_databases]]
 binding = "DB"
 database_name = "rhs-tour-bookings"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "5ae189e9-dd5c-47d9-be27-b32a0ea41cc5"
 migrations_dir = "migrations"
