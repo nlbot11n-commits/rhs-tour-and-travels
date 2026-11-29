@@ -1,6 +1,6 @@
 // Update these two values with the official RHS contact links before publishing.
-const RHS_WHATSAPP_NUMBER = "8801353895907"; // International format, digits only. Example: 8801XXXXXXXXX
-const RHS_FACEBOOK_URL = "https://www.facebook.com/share/19zwvpPRVj/";   // Your official Facebook page URL.
+const RHS_WHATSAPP_NUMBER = ""; // International format, digits only. Example: 8801XXXXXXXXX
+const RHS_FACEBOOK_URL = "";   // Your official Facebook page URL.
 
 const packages = [
  {id:"sitakunda",name:"Sitakunda Adventure",category:"hill",price:1199,oldPrice:1299,tag:"POPULAR ESCAPE",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85",desc:"Explore green hills, scenic trails and refreshing natural views.",priceLabel:"From"},
@@ -28,36 +28,36 @@ document.getElementById("menuToggle").addEventListener("click",()=>document.getE
 document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
 document.getElementById("year").textContent=new Date().getFullYear();
 
-document.getElementById("bookingForm").addEventListener("submit",async e=>{
+document.getElementById("bookingForm").addEventListener("submit",e=>{
  e.preventDefault();
- const form=e.currentTarget, f=new FormData(form),p=packages.find(x=>x.id===f.get("package"));
+ const f=new FormData(e.currentTarget),p=packages.find(x=>x.id===f.get("package"));
  if(!p){alert("Please select a tour package.");return}
- const status=document.getElementById("formStatus");
  const bookingId="RHS-"+Date.now().toString(36).toUpperCase();
+ const price=p.price?`${money(p.price)} per person`:"Price to be confirmed";
  const msg=[
   "Assalamu Alaikum, RHS TOUR AND TRAVELS.",
   "I would like to request a tour booking.",
   `Booking reference: ${bookingId}`,
-  `Package: ${p.name}`,`Name: ${f.get("name")}`,`Phone: ${f.get("phone")}`,
-  `Travel date: ${f.get("date")}`,`Travellers: ${f.get("people")}`,
-  `Package price: ${p.price?money(p.price)+" per person":"Price to be confirmed"}`,
-  `Email: ${f.get("email")||"Not provided"}`,`Message: ${f.get("message")||"None"}`,
+  `Package: ${p.name}`,
+  `Name: ${f.get("name")}`,
+  `Phone: ${f.get("phone")}`,
+  `Travel date: ${f.get("date")}`,
+  `Travellers: ${f.get("people")}`,
+  `Package price: ${price}`,
+  `Estimated advance (50%, if applicable): ${p.price?money(p.price*Number(f.get("people"))*.5):"Please confirm"}`,
+  `Email: ${f.get("email")||"Not provided"}`,
+  `Message: ${f.get("message")||"None"}`,
   "Please confirm availability and payment instructions."
- ].join("\\n");
- status.textContent="Submitting your enquiry…";
- try{
-   const response=await fetch("/api/bookings",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({
-     packageId:p.id,packageName:p.name,name:f.get("name"),phone:f.get("phone"),
-     date:f.get("date"),people:Number(f.get("people")),email:f.get("email"),message:f.get("message")
-   })});
-   const data=await response.json();
-   if(!response.ok)throw new Error(data.error||"Could not save the enquiry.");
-   const savedId=data.bookingId;
-   const whatsappMsg=msg.replace(`Booking reference: ${bookingId}`,`Booking reference: ${savedId}`);
-   window.open(`https://wa.me/${RHS_WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMsg)}`,"_blank","noopener");
-   status.textContent=`Enquiry ${savedId} saved. WhatsApp is opening. Your booking is not confirmed until RHS staff confirms it.`;
-   form.reset();
- }catch(err){
-   status.textContent=`Your enquiry could not be saved to the dashboard: ${err.message}. Please contact RHS on WhatsApp directly.`;
+ ].join("\n");
+ // The browser creates a reference for the enquiry; final confirmation must come from RHS staff.
+ try{const saved=JSON.parse(localStorage.getItem("rhs_enquiries")||"[]");saved.push({bookingId,package:p.name,name:f.get("name"),phone:f.get("phone"),date:f.get("date"),people:f.get("people"),createdAt:new Date().toISOString(),status:"Enquiry - awaiting staff confirmation"});localStorage.setItem("rhs_enquiries",JSON.stringify(saved))}catch(err){}
+ if(RHS_WHATSAPP_NUMBER){
+   window.open(`https://wa.me/${RHS_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
+   document.getElementById("formStatus").textContent=`Your enquiry reference is ${bookingId}. WhatsApp is opening with your details. RHS staff must confirm the booking.`;
+ }else{
+   const url=`https://wa.me/?text=${encodeURIComponent(msg)}`;
+   window.open(url,"_blank","noopener");
+   document.getElementById("formStatus").textContent=`Your enquiry reference is ${bookingId}. Add the official RHS WhatsApp number in app.js to direct messages to your business.`;
  }
+ e.currentTarget.reset();
 });
