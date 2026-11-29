@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>RHS Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><a href="/" class="brand">RHS <span>TOUR & TRAVELS</span></a><span>PRIVATE ADMIN</span></header>
+    <section id="loginPanel" class="panel login">
+      <h1>Admin sign in</h1><p>Sign in with your authorized admin email and password.</p>
+      <form id="loginForm">
+        <label>Email<input name="email" type="email" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Sign in</button><p id="loginMessage" class="message" role="status"></p>
+      </form>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="heading"><div><p class="eyebrow">RHS TOUR AND TRAVELS</p><h1>Booking dashboard</h1></div><button id="logout" class="secondary">Sign out</button></div>
+      <div class="stats">
+        <article class="panel"><small>Total enquiries</small><strong id="total">0</strong></article>
+        <article class="panel"><small>Pending</small><strong id="pending">0</strong></article>
+        <article class="panel"><small>Confirmed</small><strong id="confirmed">0</strong></article>
+        <article class="panel"><small>Cancelled</small><strong id="cancelled">0</strong></article>
+      </div>
+      <section class="panel">
+        <div class="table-head"><div><h2>Customer enquiries</h2><p>Update each enquiry after contacting the customer.</p></div><button id="refresh" class="secondary">Refresh</button></div>
+        <p id="loadMessage" class="message" role="status"></p>
+        <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Customer</th><th>Package</th><th>Travel date</th><th>People</th><th>Received</th><th>Status</th></tr></thead><tbody id="bookingRows"><tr><td colspan="7">Loading…</td></tr></tbody></table></div>
+      </section>
+      <p class="foot">Customer details are private. Only authorized staff should access this page.</p>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body></html>
