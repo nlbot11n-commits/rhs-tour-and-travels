@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Contact Us — RHS TOUR AND TRAVELS</title>
+
+  <meta
+    name="description"
+    content="Contact RHS TOUR AND TRAVELS for tour packages, bookings and travel enquiries."
+  >
+
+  <meta name="theme-color" content="#0b3b35">
+
+  <style>
+    *{
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      color:#172b28;
+      background:#f5f8f7;
+      line-height:1.6;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    button,
+    input,
+    textarea{
+      font:inherit;
+    }
+
+    /* =========================
+       TOP BAR
+    ========================= */
+
+    .topbar{
+      background:#0b3b35;
+      color:#fff;
+      text-align:center;
+      padding:8px 15px;
+      font-size:13px;
+    }
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    .header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:#fff;
+      border-bottom:1px solid #e3ebe8;
+      box-shadow:0 3px 15px rgba(0,0,0,.06);
+    }
+
+    .header-inner{
+      max-width:1200px;
+      margin:auto;
+      min-height:76px;
+      padding:0 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      position:relative;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:800;
+      color:#0b3b35;
+      white-space:nowrap;
+    }
+
+    .brand-mark{
+      width:42px;
+      height:42px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      background:#0b3b35;
+      font-size:20px;
+    }
+
+    .brand-text{
+      line-height:1.15;
+    }
+
+    .brand-text strong{
+      display:block;
+      font-size:15px;
+    }
+
+    .brand-text span{
+      display:block;
+      font-size:11px;
+      color:#71827e;
+      margin-top:3px;
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+
+    nav a{
+      padding:10px 12px;
+      border-radius:10px;
+      font-size:14px;
+      font-weight:600;
+      color:#30433f;
+    }
+
+    nav a:hover{
+      background:#eef5f2;
+      color:#0b3b35;
+    }
+
+    nav .nav-cta{
+      background:#0b3b35;
+      color:#fff;
+      padding:11px 16px;
+    }
+
+    .menu-btn{
+      display:none;
+      border:0;
+      background:#eef5f2;
+      color:#0b3b35;
+      width:44px;
+      height:44px;
+      border-radius:10px;
+      font-size:22px;
+      cursor:pointer;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero{
+      min-height:320px;
+      position:relative;
+      display:flex;
+      align-items:center;
+      background:
+        linear-gradient(
+          rgba(5,35,31,.74),
+          rgba(5,35,31,.74)
+        ),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=90")
+        center/cover no-repeat;
+    }
+
+    .hero-content{
+      width:min(100%,1200px);
+      margin:auto;
+      padding:75px 20px;
+      color:#fff;
+    }
+
+    .hero-content small{
+      display:inline-block;
+      margin-bottom:10px;
+      padding:6px 11px;
+      border-radius:999px;
+      background:rgba(255,255,255,.15);
+      font-weight:700;
+    }
+
+    .hero h1{
+      margin:0 0 12px;
+      font-size:clamp(34px,5vw,54px);
+      line-height:1.1;
+    }
+
+    .hero p{
+      max-width:680px;
+      margin:0;
+      font-size:17px;
+      color:#e6f0ed;
+    }
+
+    /* =========================
+       MAIN
+    ========================= */
+
+    .section{
+      padding:70px 20px;
+    }
+
+    .container{
+      width:min(100%,1200px);
+      margin:auto;
+    }
+
+    .section-heading{
+      text-align:center;
+      max-width:700px;
+      margin:0 auto 40px;
+    }
+
+    .section-heading h2{
+      margin:0 0 10px;
+      color:#0b3b35;
+      font-size:32px;
+    }
+
+    .section-heading p{
+      margin:0;
+      color:#6d7d79;
+    }
+
+    /* =========================
+       CONTACT GRID
+    ========================= */
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1fr 1.15fr;
+      gap:25px;
+      align-items:start;
+    }
+
+    .contact-card,
+    .form-card{
+      background:#fff;
+      border:1px solid #e0e9e6;
+      border-radius:20px;
+      padding:30px;
+      box-shadow:0 12px 35px rgba(20,50,45,.08);
+    }
+
+    .contact-card h3,
+    .form-card h3{
+      margin:0 0 8px;
+      color:#0b3b35;
+      font-size:24px;
+    }
+
+    .card-intro{
+      margin:0 0 25px;
+      color:#71817d;
+      font-size:14px;
+    }
+
+    /* =========================
+       CONTACT ITEMS
+    ========================= */
+
+    .contact-list{
+      display:grid;
+      gap:14px;
+    }
+
+    .contact-item{
+      display:flex;
+      align-items:flex-start;
+      gap:14px;
+      padding:16px;
+      border:1px solid #e1e9e7;
+      border-radius:14px;
+      background:#fafcfb;
+    }
+
+    .contact-icon{
+      width:44px;
+      height:44px;
+      flex:0 0 44px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:#eef5f2;
+      color:#0b3b35;
+      font-size:20px;
+    }
+
+    .contact-item strong{
+      display:block;
+      color:#0b3b35;
+      font-size:14px;
+      margin-bottom:2px;
+    }
+
+    .contact-item span{
+      display:block;
+      color:#667873;
+      font-size:14px;
+      word-break:break-word;
+    }
+
+    .contact-item a{
+      color:#0b3b35;
+      font-weight:600;
+    }
+
+    .contact-item a:hover{
+      text-decoration:underline;
+    }
+
+    /* =========================
+       WHATSAPP
+    ========================= */
+
+    .whatsapp-box{
+      margin-top:20px;
+      padding:20px;
+      border-radius:15px;
+      background:#eef8f2;
+      border:1px solid #cfe7d8;
+    }
+
+    .whatsapp-box strong{
+      display:block;
+      color:#17613b;
+      margin-bottom:5px;
+    }
+
+    .whatsapp-box p{
+      margin:0 0 14px;
+      color:#527065;
+      font-size:14px;
+    }
+
+    .whatsapp-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:11px 17px;
+      border-radius:10px;
+      background:#176b43;
+      color:#fff;
+      font-weight:700;
+      font-size:14px;
+    }
+
+    .whatsapp-btn:hover{
+      opacity:.9;
+    }
+
+    /* =========================
+       FORM
+    ========================= */
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:15px;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:7px;
+    }
+
+    .field.full{
+      grid-column:1/-1;
+    }
+
+    .field label{
+      color:#30433f;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .field input,
+    .field textarea{
+      width:100%;
+      border:1px solid #cbd9d5;
+      border-radius:11px;
+      padding:13px 14px;
+      outline:none;
+      color:#172b28;
+      background:#fff;
+    }
+
+    .field input{
+      height:48px;
+    }
+
+    .field textarea{
+      min-height:135px;
+      resize:vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus{
+      border-color:#0b3b35;
+      box-shadow:0 0 0 3px rgba(11,59,53,.08);
+    }
+
+    .submit-btn{
+      margin-top:18px;
+      width:100%;
+      min-height:50px;
+      border:0;
+      border-radius:11px;
+      background:#0b3b35;
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .submit-btn:hover{
+      opacity:.92;
+    }
+
+    /* =========================
+       FORM MESSAGE
+    ========================= */
+
+    .form-message{
+      display:none;
+      margin-top:15px;
+      padding:13px 15px;
+      border-radius:11px;
+      font-size:14px;
+    }
+
+    .form-message.show{
+      display:block;
+    }
+
+    .form-message.success{
+      background:#eef9f3;
+      border:1px solid #c7e6d4;
+      color:#17613b;
+    }
+
+    .form-message.error{
+      background:#fff1f1;
+      border:1px solid #f0c7c7;
+      color:#a12626;
+    }
+
+    /* =========================
+       QUICK LINKS
+    ========================= */
+
+    .quick-links{
+      margin-top:25px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:15px;
+    }
+
+    .quick-link{
+      display:block;
+      padding:20px;
+      background:#fff;
+      border:1px solid #e0e9e6;
+      border-radius:15px;
+      text-align:center;
+      transition:.2s ease;
+    }
+
+    .quick-link:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 25px rgba(20,50,45,.08);
+    }
+
+    .quick-link strong{
+      display:block;
+      color:#0b3b35;
+      margin-bottom:5px;
+    }
+
+    .quick-link span{
+      color:#71817d;
+      font-size:13px;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer{
+      background:#082f2a;
+      color:#dbe9e5;
+      padding:35px 20px;
+    }
+
+    .footer-inner{
+      width:min(100%,1200px);
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      gap:25px;
+      align-items:center;
+    }
+
+    .footer-brand strong{
+      display:block;
+      color:#fff;
+      font-size:16px;
+    }
+
+    .footer-brand span{
+      display:block;
+      margin-top:4px;
+      font-size:13px;
+      color:#a9c0ba;
+    }
+
+    .footer-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:15px;
+      font-size:13px;
+    }
+
+    .footer-links a:hover{
+      color:#fff;
+    }
+
+    .copyright{
+      width:min(100%,1200px);
+      margin:25px auto 0;
+      padding-top:18px;
+      border-top:1px solid rgba(255,255,255,.1);
+      color:#9fb7b1;
+      font-size:12px;
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media(max-width:900px){
+
+      .menu-btn{
+        display:block;
+      }
+
+      nav{
+        display:none;
+        position:absolute;
+        left:15px;
+        right:15px;
+        top:72px;
+        padding:10px;
+        background:#fff;
+        border:1px solid #e1e9e7;
+        border-radius:15px;
+        box-shadow:0 15px 35px rgba(0,0,0,.12);
+        flex-direction:column;
+        align-items:stretch;
+      }
+
+      nav.open{
+        display:flex;
+      }
+
+      nav a{
+        width:100%;
+      }
+
+      nav .nav-cta{
+        text-align:center;
+      }
+
+      .contact-grid{
+        grid-template-columns:1fr;
+      }
+
+      .quick-links{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(max-width:650px){
+
+      .header-inner{
+        min-height:68px;
+      }
+
+      .brand-mark{
+        width:38px;
+        height:38px;
+      }
+
+      .brand-text strong{
+        font-size:13px;
+      }
+
+      .hero{
+        min-height:270px;
+      }
+
+      .hero-content{
+        padding:55px 20px;
+      }
+
+      .section{
+        padding:48px 15px;
+      }
+
+      .contact-card,
+      .form-card{
+        padding:22px 18px;
+      }
+
+      .form-grid{
+        grid-template-columns:1fr;
+      }
+
+      .field.full{
+        grid-column:auto;
+      }
+
+      .footer-inner{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    Explore Bangladesh • Travel with RHS TOUR AND TRAVELS
+  </div>
+
+
+  <header class="header">
+
+    <div class="header-inner">
+
+      <a class="brand" href="index.html">
+
+        <div class="brand-mark">
+          R
+        </div>
+
+        <div class="brand-text">
+          <strong>RHS TOUR AND TRAVELS</strong>
+          <span>Your Journey, Our Priority</span>
+        </div>
+
+      </a>
+
+
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        type="button"
+        aria-label="Open menu"
+      >
+        ☰
+      </button>
+
+
+      <nav id="nav">
+
+        <a href="index.html">
+          Home
+        </a>
+
+        <a href="packages.html">
+          Tour Packages
+        </a>
+
+        <a href="index.html#about">
+          About Us
+        </a>
+
+        <a href="gallery.html">
+          Gallery
+        </a>
+
+        <a href="enquiry.html">
+          Enquiry
+        </a>
+
+        <a href="contact.html">
+          Contact
+        </a>
+
+        <a
+          class="nav-cta"
+          href="booking.html"
+        >
+          Book Now ↗
+        </a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+
+  <!-- =========================
+       HERO
+  ========================== -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <small>We're Here To Help</small>
+
+      <h1>Contact Us</h1>
+
+      <p>
+        Have a question about a tour, booking or travel plan?
+        Get in touch with RHS TOUR AND TRAVELS.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       CONTACT SECTION
+  ========================== -->
+
+  <main class="section">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <h2>
+          Let's Talk About Your Journey
+        </h2>
+
+        <p>
+          Contact us for tour packages, custom trips,
+          booking assistance and general enquiries.
+        </p>
+
+      </div>
+
+
+      <div class="contact-grid">
+
+
+        <!-- CONTACT INFORMATION -->
+
+        <div class="contact-card">
+
+          <h3>
+            Contact Information
+          </h3>
+
+          <p class="card-intro">
+            Choose any of the options below to reach us.
+          </p>
+
+
+          <div class="contact-list">
+
+
+            <div class="contact-item">
+
+              <div class="contact-icon">
+                📞
+              </div>
+
+              <div>
+
+                <strong>
+                  Phone
+                </strong>
+
+                <span>
+                  <a href="tel:+8801353895907">
+                    +880 1353-895907
+                  </a>
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="contact-item">
+
+              <div class="contact-icon">
+                💬
+              </div>
+
+              <div>
+
+                <strong>
+                  WhatsApp
+                </strong>
+
+                <span>
+                  +880 1353-895907
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="contact-item">
+
+              <div class="contact-icon">
+                📧
+              </div>
+
+              <div>
+
+                <strong>
+                  Email
+                </strong>
+
+                <span>
+                  <a href="mailto:rhsgaming87@gmail.com">
+                    rhsgaming87@gmail.com
+                  </a>
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="contact-item">
+
+              <div class="contact-icon">
+                🌍
+              </div>
+
+              <div>
+
+                <strong>
+                  Service Area
+                </strong>
+
+                <span>
+                  Bangladesh & International Tours
+                </span>
+
+              </div>
+
+            </div>
+
+
+          </div>
+
+
+          <div class="whatsapp-box">
+
+            <strong>
+              Need a quick response?
+            </strong>
+
+            <p>
+              Send us a message on WhatsApp for faster
+              booking and tour assistance.
+            </p>
+
+            <a
+              class="whatsapp-btn"
+              href="https://wa.me/8801353895907"
+              target="_blank"
+              rel="noopener"
+            >
+              💬 Chat on WhatsApp
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- CONTACT FORM -->
+
+        <div class="form-card">
+
+          <h3>
+            Send Us a Message
+          </h3>
+
+          <p class="card-intro">
+            Fill in the form and we'll prepare your message
+            for WhatsApp.
+          </p>
+
+
+          <form id="contactForm">
+
+            <div class="form-grid">
+
+
+              <div class="field">
+
+                <label for="name">
+                  Your Name
+                </label>
+
+                <input
+                  id="name"
+                  type="text"
+                  placeholder="Enter your name"
+                  required
+                >
+
+              </div>
+
+
+              <div class="field">
+
+                <label for="phone">
+                  Phone Number
+                </label>
+
+                <input
+                  id="phone"
+                  type="tel"
+                  placeholder="01XXXXXXXXX"
+                  required
+                >
+
+              </div>
+
+
+              <div class="field full">
+
+                <label for="subject">
+                  Subject
+                </label>
+
+                <input
+                  id="subject"
+                  type="text"
+                  placeholder="What can we help you with?"
+                  required
+                >
+
+              </div>
+
+
+              <div class="field full">
+
+                <label for="message">
+                  Message
+                </label>
+
+                <textarea
+                  id="message"
+                  placeholder="Write your message here..."
+                  required
+                ></textarea>
+
+              </div>
+
+
+            </div>
+
+
+            <button
+              class="submit-btn"
+              type="submit"
+            >
+              Send via WhatsApp
+            </button>
+
+
+            <div
+              id="formMessage"
+              class="form-message"
+            ></div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+
+      <!-- QUICK LINKS -->
+
+      <div class="quick-links">
+
+        <a
+          class="quick-link"
+          href="packages.html"
+        >
+          <strong>
+            🧳 Tour Packages
+          </strong>
+
+          <span>
+            Explore our available tours
+          </span>
+        </a>
+
+
+        <a
+          class="quick-link"
+          href="booking.html"
+        >
+          <strong>
+            📅 Make a Booking
+          </strong>
+
+          <span>
+            Start planning your trip
+          </span>
+        </a>
+
+
+        <a
+          class="quick-link"
+          href="enquiry.html"
+        >
+          <strong>
+            🔎 Booking Enquiry
+          </strong>
+
+          <span>
+            Check an existing booking
+          </span>
+        </a>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+
+  <footer>
+
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+
+        <strong>
+          RHS TOUR AND TRAVELS
+        </strong>
+
+        <span>
+          Your Journey, Our Priority
+        </span>
+
+      </div>
+
+
+      <div class="footer-links">
+
+        <a href="index.html">
+          Home
+        </a>
+
+        <a href="packages.html">
+          Packages
+        </a>
+
+        <a href="gallery.html">
+          Gallery
+        </a>
+
+        <a href="booking.html">
+          Booking
+        </a>
+
+        <a href="enquiry.html">
+          Enquiry
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+      © 2026 RHS TOUR AND TRAVELS.
+      All rights reserved.
+
+    </div>
+
+  </footer>
+
+
+  <script>
+
+    /* =========================
+       MOBILE MENU
+    ========================== */
+
+    const menuBtn =
+      document.getElementById("menuBtn");
+
+    const nav =
+      document.getElementById("nav");
+
+
+    menuBtn.addEventListener(
+      "click",
+      function(){
+
+        nav.classList.toggle("open");
+
+      }
+    );
+
+
+    nav.querySelectorAll("a").forEach(
+      function(link){
+
+        link.addEventListener(
+          "click",
+          function(){
+
+            nav.classList.remove("open");
+
+          }
+        );
+
+      }
+    );
+
+
+    /* =========================
+       CONTACT FORM
+    ========================== */
+
+    const contactForm =
+      document.getElementById("contactForm");
+
+    const formMessage =
+      document.getElementById("formMessage");
+
+
+    contactForm.addEventListener(
+      "submit",
+      function(event){
+
+        event.preventDefault();
+
+
+        const name =
+          document.getElementById("name")
+          .value
+          .trim();
+
+        const phone =
+          document.getElementById("phone")
+          .value
+          .trim();
+
+        const subject =
+          document.getElementById("subject")
+          .value
+          .trim();
+
+        const message =
+          document.getElementById("message")
+          .value
+          .trim();
+
+
+        if(
+          !name ||
+          !phone ||
+          !subject ||
+          !message
+        ){
+
+          formMessage.textContent =
+            "Please fill in all fields.";
+
+          formMessage.className =
+            "form-message show error";
+
+          return;
+
+        }
+
+
+        const whatsappNumber =
+          "8801353895907";
+
+
+        const whatsappMessage =
+          "Hello RHS TOUR AND TRAVELS!%0A%0A" +
+          "Name: " +
+          encodeURIComponent(name) +
+          "%0A" +
+          "Phone: " +
+          encodeURIComponent(phone) +
+          "%0A" +
+          "Subject: " +
+          encodeURIComponent(subject) +
+          "%0A%0A" +
+          "Message:%0A" +
+          encodeURIComponent(message);
+
+
+        const whatsappUrl =
+          "https://wa.me/" +
+          whatsappNumber +
+          "?text=" +
+          whatsappMessage;
+
+
+        formMessage.textContent =
+          "Opening WhatsApp...";
+
+        formMessage.className =
+          "form-message show success";
+
+
+        window.open(
+          whatsappUrl,
+          "_blank"
+        );
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>

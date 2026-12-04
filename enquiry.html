@@ -1,0 +1,1299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Booking Enquiry — RHS TOUR AND TRAVELS</title>
+
+  <meta
+    name="description"
+    content="Check your RHS TOUR AND TRAVELS booking details using your Booking ID."
+  >
+
+  <meta name="theme-color" content="#0b3b35">
+
+  <style>
+    *{
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      color:#172b28;
+      background:#f5f8f7;
+      line-height:1.6;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    button,
+    input{
+      font:inherit;
+    }
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    .topbar{
+      background:#0b3b35;
+      color:#fff;
+      text-align:center;
+      padding:8px 15px;
+      font-size:13px;
+    }
+
+    .header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:#fff;
+      border-bottom:1px solid #e3ebe8;
+      box-shadow:0 3px 15px rgba(0,0,0,.06);
+    }
+
+    .header-inner{
+      max-width:1200px;
+      margin:auto;
+      min-height:76px;
+      padding:0 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:800;
+      color:#0b3b35;
+      white-space:nowrap;
+    }
+
+    .brand-mark{
+      width:42px;
+      height:42px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      background:#0b3b35;
+      font-size:20px;
+    }
+
+    .brand-text{
+      line-height:1.15;
+    }
+
+    .brand-text strong{
+      display:block;
+      font-size:15px;
+    }
+
+    .brand-text span{
+      display:block;
+      font-size:11px;
+      color:#71827e;
+      margin-top:3px;
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+
+    nav a{
+      padding:10px 12px;
+      border-radius:10px;
+      font-size:14px;
+      font-weight:600;
+      color:#30433f;
+    }
+
+    nav a:hover{
+      background:#eef5f2;
+      color:#0b3b35;
+    }
+
+    nav .nav-cta{
+      background:#0b3b35;
+      color:#fff;
+      padding:11px 16px;
+    }
+
+    .menu-btn{
+      display:none;
+      border:0;
+      background:#eef5f2;
+      color:#0b3b35;
+      width:44px;
+      height:44px;
+      border-radius:10px;
+      font-size:22px;
+      cursor:pointer;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero{
+      min-height:300px;
+      position:relative;
+      display:flex;
+      align-items:center;
+      background:
+        linear-gradient(
+          rgba(5,35,31,.72),
+          rgba(5,35,31,.72)
+        ),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=90")
+        center/cover no-repeat;
+    }
+
+    .hero-content{
+      width:min(100%,1200px);
+      margin:auto;
+      padding:70px 20px;
+      color:#fff;
+    }
+
+    .hero-content small{
+      display:inline-block;
+      margin-bottom:10px;
+      padding:6px 11px;
+      border-radius:999px;
+      background:rgba(255,255,255,.15);
+      font-weight:700;
+    }
+
+    .hero h1{
+      margin:0 0 12px;
+      font-size:clamp(32px,5vw,52px);
+      line-height:1.1;
+    }
+
+    .hero p{
+      max-width:650px;
+      margin:0;
+      font-size:17px;
+      color:#e6f0ed;
+    }
+
+    /* =========================
+       MAIN
+    ========================= */
+
+    .section{
+      padding:65px 20px;
+    }
+
+    .container{
+      width:min(100%,900px);
+      margin:auto;
+    }
+
+    .card{
+      background:#fff;
+      border:1px solid #e0e9e6;
+      border-radius:20px;
+      padding:30px;
+      box-shadow:0 12px 35px rgba(20,50,45,.08);
+    }
+
+    .card h2{
+      margin:0 0 8px;
+      color:#0b3b35;
+      font-size:28px;
+    }
+
+    .card-intro{
+      margin:0 0 25px;
+      color:#667873;
+    }
+
+    /* =========================
+       SEARCH
+    ========================= */
+
+    .search-box{
+      display:flex;
+      gap:12px;
+    }
+
+    .search-box input{
+      flex:1;
+      min-width:0;
+      height:52px;
+      border:1px solid #cbd9d5;
+      border-radius:12px;
+      padding:0 16px;
+      outline:none;
+      color:#172b28;
+      background:#fff;
+    }
+
+    .search-box input:focus{
+      border-color:#0b3b35;
+      box-shadow:0 0 0 3px rgba(11,59,53,.08);
+    }
+
+    .search-box button{
+      height:52px;
+      border:0;
+      border-radius:12px;
+      padding:0 22px;
+      background:#0b3b35;
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .search-box button:hover{
+      opacity:.92;
+    }
+
+    /* =========================
+       MESSAGE
+    ========================= */
+
+    .message{
+      display:none;
+      margin-top:20px;
+      padding:15px 16px;
+      border-radius:12px;
+      font-size:14px;
+    }
+
+    .message.show{
+      display:block;
+    }
+
+    .message.error{
+      background:#fff1f1;
+      border:1px solid #f0c7c7;
+      color:#a12626;
+    }
+
+    .message.success{
+      background:#eef9f3;
+      border:1px solid #c7e6d4;
+      color:#17613b;
+    }
+
+    /* =========================
+       BOOKING DETAILS
+    ========================= */
+
+    .result{
+      display:none;
+      margin-top:30px;
+    }
+
+    .result.show{
+      display:block;
+    }
+
+    .result-title{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      margin-bottom:18px;
+    }
+
+    .result-title h3{
+      margin:0;
+      color:#0b3b35;
+      font-size:23px;
+    }
+
+    .status{
+      display:inline-flex;
+      align-items:center;
+      padding:7px 12px;
+      border-radius:999px;
+      background:#eef5f2;
+      color:#0b3b35;
+      font-size:13px;
+      font-weight:700;
+      text-transform:capitalize;
+    }
+
+    .details{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+
+    .detail{
+      padding:16px;
+      border:1px solid #e1e9e7;
+      border-radius:13px;
+      background:#fafcfb;
+    }
+
+    .detail.full{
+      grid-column:1/-1;
+    }
+
+    .detail-label{
+      display:block;
+      margin-bottom:4px;
+      color:#758681;
+      font-size:12px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+    }
+
+    .detail-value{
+      color:#172b28;
+      font-size:16px;
+      font-weight:700;
+      word-break:break-word;
+    }
+
+    .payment-note{
+      margin-top:18px;
+      padding:16px;
+      border-radius:13px;
+      background:#f2f8f6;
+      border:1px solid #dcebe6;
+    }
+
+    .payment-note strong{
+      color:#0b3b35;
+    }
+
+    .help{
+      margin-top:24px;
+      text-align:center;
+      color:#71817d;
+      font-size:14px;
+    }
+
+    .help a{
+      color:#0b3b35;
+      font-weight:700;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer{
+      background:#082f2a;
+      color:#dbe9e5;
+      padding:35px 20px;
+    }
+
+    .footer-inner{
+      width:min(100%,1200px);
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      gap:25px;
+      align-items:center;
+    }
+
+    .footer-brand strong{
+      display:block;
+      color:#fff;
+      font-size:16px;
+    }
+
+    .footer-brand span{
+      display:block;
+      margin-top:4px;
+      font-size:13px;
+      color:#a9c0ba;
+    }
+
+    .footer-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:15px;
+      font-size:13px;
+    }
+
+    .footer-links a:hover{
+      color:#fff;
+    }
+
+    .copyright{
+      width:min(100%,1200px);
+      margin:25px auto 0;
+      padding-top:18px;
+      border-top:1px solid rgba(255,255,255,.1);
+      color:#9fb7b1;
+      font-size:12px;
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media(max-width:900px){
+
+      .menu-btn{
+        display:block;
+      }
+
+      nav{
+        display:none;
+        position:absolute;
+        left:15px;
+        right:15px;
+        top:72px;
+        padding:10px;
+        background:#fff;
+        border:1px solid #e1e9e7;
+        border-radius:15px;
+        box-shadow:0 15px 35px rgba(0,0,0,.12);
+        flex-direction:column;
+        align-items:stretch;
+      }
+
+      nav.open{
+        display:flex;
+      }
+
+      nav a{
+        width:100%;
+      }
+
+      nav .nav-cta{
+        text-align:center;
+      }
+
+      .search-box{
+        flex-direction:column;
+      }
+
+      .search-box button{
+        width:100%;
+      }
+    }
+
+    @media(max-width:650px){
+
+      .header-inner{
+        min-height:68px;
+      }
+
+      .brand-mark{
+        width:38px;
+        height:38px;
+      }
+
+      .brand-text strong{
+        font-size:13px;
+      }
+
+      .hero{
+        min-height:260px;
+      }
+
+      .hero-content{
+        padding:55px 20px;
+      }
+
+      .section{
+        padding:45px 15px;
+      }
+
+      .card{
+        padding:22px 18px;
+      }
+
+      .details{
+        grid-template-columns:1fr;
+      }
+
+      .detail.full{
+        grid-column:auto;
+      }
+
+      .result-title{
+        align-items:flex-start;
+        flex-direction:column;
+      }
+
+      .footer-inner{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    Explore Bangladesh • Travel with RHS TOUR AND TRAVELS
+  </div>
+
+  <header class="header">
+    <div class="header-inner">
+
+      <a class="brand" href="index.html">
+        <div class="brand-mark">R</div>
+
+        <div class="brand-text">
+          <strong>RHS TOUR AND TRAVELS</strong>
+          <span>Your Journey, Our Priority</span>
+        </div>
+      </a>
+
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        type="button"
+        aria-label="Open menu"
+      >
+        ☰
+      </button>
+
+      <nav id="nav">
+
+        <a href="index.html">
+          Home
+        </a>
+
+        <a href="packages.html">
+          Tour Packages
+        </a>
+
+        <a href="index.html#about">
+          About Us
+        </a>
+
+        <a href="gallery.html">
+          Gallery
+        </a>
+
+        <a href="enquiry.html">
+          Enquiry
+        </a>
+
+        <a href="contact.html">
+          Contact
+        </a>
+
+        <a
+          class="nav-cta"
+          href="booking.html"
+        >
+          Book Now ↗
+        </a>
+
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- =========================
+       HERO
+  ========================== -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <small>Booking Support</small>
+
+      <h1>Check Your Booking</h1>
+
+      <p>
+        Enter your Booking ID below to view your booking information,
+        payment status and travel details.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       ENQUIRY
+  ========================== -->
+
+  <main class="section">
+
+    <div class="container">
+
+      <div class="card">
+
+        <h2>Booking Enquiry</h2>
+
+        <p class="card-intro">
+          Enter the Booking ID you received after completing your booking.
+        </p>
+
+
+        <form id="enquiryForm">
+
+          <div class="search-box">
+
+            <input
+              type="text"
+              id="bookingId"
+              placeholder="Example: RHS-ABC12345"
+              autocomplete="off"
+              required
+            >
+
+            <button
+              type="submit"
+              id="searchBtn"
+            >
+              Check Booking
+            </button>
+
+          </div>
+
+        </form>
+
+
+        <div
+          id="message"
+          class="message"
+        ></div>
+
+
+        <!-- RESULT -->
+
+        <div
+          id="result"
+          class="result"
+        >
+
+          <div class="result-title">
+
+            <h3>
+              Booking Details
+            </h3>
+
+            <span
+              id="bookingStatus"
+              class="status"
+            >
+              Pending
+            </span>
+
+          </div>
+
+
+          <div class="details">
+
+            <div class="detail">
+              <span class="detail-label">
+                Booking ID
+              </span>
+
+              <span
+                class="detail-value"
+                id="outBookingId"
+              >
+                —
+              </span>
+            </div>
+
+
+            <div class="detail">
+              <span class="detail-label">
+                Customer Name
+              </span>
+
+              <span
+                class="detail-value"
+                id="outName"
+              >
+                —
+              </span>
+            </div>
+
+
+            <div class="detail">
+              <span class="detail-label">
+                Phone
+              </span>
+
+              <span
+                class="detail-value"
+                id="outPhone"
+              >
+                —
+              </span>
+            </div>
+
+
+            <div class="detail">
+              <span class="detail-label">
+                Travel Date
+              </span>
+
+              <span
+                class="detail-value"
+                id="outDate"
+              >
+                —
+              </span>
+            </div>
+
+
+            <div class="detail full">
+              <span class="detail-label">
+                Tour Package
+              </span>
+
+              <span
+                class="detail-value"
+                id="outPackage"
+              >
+                —
+              </span>
+            </div>
+
+
+            <div class="detail">
+              <span class="detail-label">
+                Number of People
+              </span>
+
+              <span
+                class="detail-value"
+                id="outPeople"
+              >
+                —
+              </span>
+            </div>
+
+
+            <div class="detail">
+              <span class="detail-label">
+                Payment Status
+              </span>
+
+              <span
+                class="detail-value"
+                id="outPaymentStatus"
+              >
+                —
+              </span>
+            </div>
+
+
+            <div class="detail">
+              <span class="detail-label">
+                Full Amount
+              </span>
+
+              <span
+                class="detail-value"
+                id="outFullAmount"
+              >
+                —
+              </span>
+            </div>
+
+
+            <div class="detail">
+              <span class="detail-label">
+                Advance Paid
+              </span>
+
+              <span
+                class="detail-value"
+                id="outAdvance"
+              >
+                —
+              </span>
+            </div>
+
+
+            <div class="detail">
+              <span class="detail-label">
+                Due Amount
+              </span>
+
+              <span
+                class="detail-value"
+                id="outDue"
+              >
+                —
+              </span>
+            </div>
+
+          </div>
+
+
+          <div class="payment-note">
+
+            <strong>
+              Payment information
+            </strong>
+
+            <div id="paymentText">
+              Payment details will appear here.
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="help">
+          Can't find your booking?
+          <a href="contact.html">
+            Contact RHS TOUR AND TRAVELS
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+
+  <footer>
+
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+
+        <strong>
+          RHS TOUR AND TRAVELS
+        </strong>
+
+        <span>
+          Your Journey, Our Priority
+        </span>
+
+      </div>
+
+
+      <div class="footer-links">
+
+        <a href="index.html">
+          Home
+        </a>
+
+        <a href="packages.html">
+          Packages
+        </a>
+
+        <a href="gallery.html">
+          Gallery
+        </a>
+
+        <a href="booking.html">
+          Booking
+        </a>
+
+        <a href="contact.html">
+          Contact
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+      © 2026 RHS TOUR AND TRAVELS.
+      All rights reserved.
+
+    </div>
+
+  </footer>
+
+
+  <script>
+
+    const menuBtn =
+      document.getElementById("menuBtn");
+
+    const nav =
+      document.getElementById("nav");
+
+
+    menuBtn.addEventListener(
+      "click",
+      function(){
+
+        nav.classList.toggle("open");
+
+      }
+    );
+
+
+    nav.querySelectorAll("a").forEach(
+      function(link){
+
+        link.addEventListener(
+          "click",
+          function(){
+
+            nav.classList.remove("open");
+
+          }
+        );
+
+      }
+    );
+
+
+    const form =
+      document.getElementById("enquiryForm");
+
+    const bookingIdInput =
+      document.getElementById("bookingId");
+
+    const searchBtn =
+      document.getElementById("searchBtn");
+
+    const message =
+      document.getElementById("message");
+
+    const result =
+      document.getElementById("result");
+
+
+    function showMessage(text, type){
+
+      message.textContent = text;
+
+      message.className =
+        "message show " + type;
+
+    }
+
+
+    function hideMessage(){
+
+      message.textContent = "";
+
+      message.className = "message";
+
+    }
+
+
+    function money(value){
+
+      const number =
+        Number(value);
+
+      if(!Number.isFinite(number)){
+        return "—";
+      }
+
+      return "৳ " +
+        number.toLocaleString("en-BD");
+
+    }
+
+
+    function safeValue(value){
+
+      if(
+        value === null ||
+        value === undefined ||
+        value === ""
+      ){
+
+        return "—";
+
+      }
+
+      return String(value);
+
+    }
+
+
+    function setText(id, value){
+
+      const element =
+        document.getElementById(id);
+
+      if(element){
+
+        element.textContent =
+          safeValue(value);
+
+      }
+
+    }
+
+
+    function normalizeBooking(data){
+
+      return (
+        data?.booking ||
+        data?.data ||
+        data
+      );
+
+    }
+
+
+    form.addEventListener(
+      "submit",
+      async function(event){
+
+        event.preventDefault();
+
+        hideMessage();
+
+        result.classList.remove("show");
+
+        const bookingId =
+          bookingIdInput.value.trim();
+
+
+        if(!bookingId){
+
+          showMessage(
+            "Please enter your Booking ID.",
+            "error"
+          );
+
+          return;
+
+        }
+
+
+        searchBtn.disabled = true;
+
+        searchBtn.textContent =
+          "Checking...";
+
+
+        try{
+
+          const response =
+            await fetch(
+              "/api/bookings/" +
+              encodeURIComponent(bookingId)
+            );
+
+
+          let data = null;
+
+          try{
+
+            data =
+              await response.json();
+
+          }catch{
+
+            data = null;
+
+          }
+
+
+          if(!response.ok){
+
+            throw new Error(
+              data?.error ||
+              "Booking not found."
+            );
+
+          }
+
+
+          const booking =
+            normalizeBooking(data);
+
+
+          if(
+            !booking ||
+            typeof booking !== "object"
+          ){
+
+            throw new Error(
+              "Booking information could not be loaded."
+            );
+
+          }
+
+
+          setText(
+            "outBookingId",
+            booking.booking_id ||
+            booking.bookingId ||
+            booking.id
+          );
+
+
+          setText(
+            "outName",
+            booking.customer_name ||
+            booking.name
+          );
+
+
+          setText(
+            "outPhone",
+            booking.phone
+          );
+
+
+          setText(
+            "outDate",
+            booking.travel_date ||
+            booking.travelDate
+          );
+
+
+          setText(
+            "outPackage",
+            booking.package_name ||
+            booking.packageName
+          );
+
+
+          setText(
+            "outPeople",
+            booking.people
+          );
+
+
+          setText(
+            "outFullAmount",
+            money(
+              booking.full_amount
+            )
+          );
+
+
+          setText(
+            "outAdvance",
+            money(
+              booking.advance_amount
+            )
+          );
+
+
+          setText(
+            "outDue",
+            money(
+              booking.due_amount ??
+              (
+                Number(booking.full_amount || 0) -
+                Number(booking.advance_amount || 0)
+              )
+            )
+          );
+
+
+          setText(
+            "outPaymentStatus",
+            booking.payment_status ||
+            "unpaid"
+          );
+
+
+          const status =
+            document.getElementById(
+              "bookingStatus"
+            );
+
+
+          status.textContent =
+            booking.status ||
+            "pending";
+
+
+          const paymentText =
+            document.getElementById(
+              "paymentText"
+            );
+
+
+          const paymentStatus =
+            String(
+              booking.payment_status ||
+              "unpaid"
+            ).toLowerCase();
+
+
+          if(paymentStatus === "paid"){
+
+            paymentText.textContent =
+              "Your advance payment has been marked as paid.";
+
+          }else if(paymentStatus === "submitted"){
+
+            paymentText.textContent =
+              "Your payment has been submitted and is waiting for confirmation.";
+
+          }else{
+
+            paymentText.textContent =
+              "No confirmed payment has been recorded yet.";
+
+          }
+
+
+          result.classList.add("show");
+
+
+          showMessage(
+            "Booking found successfully.",
+            "success"
+          );
+
+
+          result.scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+          });
+
+
+        }catch(error){
+
+          console.error(error);
+
+          showMessage(
+            error.message ||
+            "Unable to find this booking.",
+            "error"
+          );
+
+        }finally{
+
+          searchBtn.disabled = false;
+
+          searchBtn.textContent =
+            "Check Booking";
+
+        }
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>

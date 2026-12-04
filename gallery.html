@@ -1,0 +1,1976 @@
+<!doctype html><html lang="en">
+<head>  <meta charset="utf-8"><meta
+name="viewport"
+content="width=device-width, initial-scale=1"
+
+«»
+
+<meta
+name="theme-color"
+content="#0b3b35"
+
+«»
+
+<meta
+name="description"
+content="Explore the RHS TOUR AND TRAVELS travel gallery and discover beautiful destinations across Bangladesh."
+
+«»
+
+  <title>Gallery | RHS TOUR AND TRAVELS</title>  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+    crossorigin
+  >  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  >  <style>
+
+    /* =====================================================
+       RESET
+    ====================================================== */
+
+    *{
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+      scroll-padding-top:95px;
+    }
+
+    body{
+      margin:0;
+
+      color:#172b28;
+      background:#f5f8f7;
+
+      font-family:"DM Sans",Arial,Helvetica,sans-serif;
+
+      line-height:1.6;
+    }
+
+    body.lightbox-open{
+      overflow:hidden;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    button{
+      font:inherit;
+    }
+
+
+    /* =====================================================
+       TOP BAR
+    ====================================================== */
+
+    .topbar{
+      min-height:38px;
+
+      padding:8px 5%;
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      gap:20px;
+
+      background:#082d28;
+      color:#dceae7;
+
+      font-size:13px;
+      font-weight:600;
+    }
+
+
+    /* =====================================================
+       HEADER
+    ====================================================== */
+
+    .header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+
+      min-height:78px;
+
+      padding:12px 5%;
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      gap:25px;
+
+      background:rgba(255,255,255,.96);
+
+      border-bottom:1px solid #dce7e4;
+
+      backdrop-filter:blur(12px);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+
+      gap:12px;
+
+      flex-shrink:0;
+    }
+
+    .brand-mark{
+      width:48px;
+      height:48px;
+
+      display:grid;
+      place-items:center;
+
+      border-radius:14px;
+
+      background:#0b3b35;
+      color:white;
+
+      font-size:15px;
+      font-weight:800;
+
+      letter-spacing:.5px;
+    }
+
+    .brand-name{
+      display:flex;
+      flex-direction:column;
+
+      font-size:16px;
+      font-weight:800;
+
+      line-height:1.05;
+    }
+
+    .brand-name b{
+      color:#0b3b35;
+    }
+
+    .brand-name small{
+      margin-top:5px;
+
+      color:#71817e;
+
+      font-size:9px;
+      font-weight:700;
+
+      letter-spacing:1.4px;
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+
+      gap:8px;
+    }
+
+    nav a{
+      padding:10px 12px;
+
+      border-radius:10px;
+
+      color:#334845;
+
+      font-size:14px;
+      font-weight:700;
+    }
+
+    nav a:hover{
+      background:#eef5f3;
+      color:#0b3b35;
+    }
+
+    .nav-cta{
+      background:#0b3b35;
+
+      color:white !important;
+
+      padding:11px 16px !important;
+    }
+
+    .nav-cta:hover{
+      background:#092f2a !important;
+    }
+
+    .menu-toggle{
+      display:none;
+
+      width:44px;
+      height:44px;
+
+      border:0;
+      border-radius:12px;
+
+      background:#eef5f3;
+      color:#0b3b35;
+
+      font-size:22px;
+
+      cursor:pointer;
+    }
+
+
+    /* =====================================================
+       HERO
+    ====================================================== */
+
+    .hero{
+      min-height:430px;
+
+      padding:80px 5%;
+
+      display:flex;
+      align-items:center;
+
+      color:white;
+
+      background:
+        linear-gradient(
+          100deg,
+          rgba(5,35,31,.93),
+          rgba(5,35,31,.65),
+          rgba(5,35,31,.28)
+        ),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=90")
+        center/cover no-repeat;
+    }
+
+    .hero-content{
+      max-width:760px;
+    }
+
+    .eyebrow{
+      margin-bottom:14px;
+
+      color:#0b3b35;
+
+      font-size:12px;
+      font-weight:800;
+
+      letter-spacing:2px;
+    }
+
+    .eyebrow.light{
+      color:#d9eeea;
+    }
+
+    .hero h1{
+      margin:0;
+
+      font-family:"Playfair Display",Georgia,serif;
+
+      font-size:clamp(44px,7vw,76px);
+
+      line-height:1.02;
+
+      letter-spacing:-2px;
+    }
+
+    .hero h1 em{
+      color:#bfe0d9;
+      font-style:italic;
+    }
+
+    .hero p{
+      max-width:650px;
+
+      margin:24px 0 0;
+
+      color:#e4efed;
+
+      font-size:17px;
+    }
+
+
+    /* =====================================================
+       MAIN
+    ====================================================== */
+
+    .section{
+      width:min(1200px,90%);
+
+      margin:auto;
+
+      padding:75px 0;
+    }
+
+    .section-head{
+      margin-bottom:30px;
+    }
+
+    .section-head h2{
+      margin:0;
+
+      font-family:"Playfair Display",Georgia,serif;
+
+      font-size:clamp(35px,5vw,55px);
+
+      line-height:1.05;
+
+      letter-spacing:-1px;
+    }
+
+    .section-head h2 em{
+      color:#0b3b35;
+      font-style:italic;
+    }
+
+    .section-head p{
+      max-width:650px;
+
+      margin:14px 0 0;
+
+      color:#667773;
+    }
+
+
+    /* =====================================================
+       DESTINATION FILTERS
+    ====================================================== */
+
+    .destination-area{
+      margin-bottom:35px;
+    }
+
+    .filter-label{
+      display:block;
+
+      margin-bottom:10px;
+
+      color:#667773;
+
+      font-size:12px;
+      font-weight:800;
+
+      letter-spacing:1.4px;
+
+      text-transform:uppercase;
+    }
+
+    .destination-filters{
+      display:flex;
+
+      flex-wrap:wrap;
+
+      gap:10px;
+    }
+
+    .destination-filter{
+      border:1px solid #cddcd8;
+
+      padding:10px 17px;
+
+      border-radius:999px;
+
+      background:white;
+      color:#425550;
+
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:
+        background .2s ease,
+        color .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+    }
+
+    .destination-filter:hover{
+      transform:translateY(-1px);
+
+      background:#eef5f3;
+
+      color:#0b3b35;
+    }
+
+    .destination-filter.active{
+      background:#0b3b35;
+
+      border-color:#0b3b35;
+
+      color:white;
+    }
+
+
+    /* =====================================================
+       GALLERY GRID
+    ====================================================== */
+
+    .gallery-grid{
+      display:grid;
+
+      grid-template-columns:
+        repeat(12,1fr);
+
+      grid-auto-rows:230px;
+
+      gap:18px;
+    }
+
+    .gallery-item{
+      position:relative;
+
+      overflow:hidden;
+
+      min-height:230px;
+
+      border-radius:22px;
+
+      background:#dce8e5;
+
+      cursor:pointer;
+
+      box-shadow:
+        0 10px 30px rgba(15,52,46,.08);
+
+      transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+    }
+
+    .gallery-item:hover{
+      transform:translateY(-5px);
+
+      box-shadow:
+        0 18px 40px rgba(15,52,46,.15);
+    }
+
+    .gallery-item img{
+      position:absolute;
+
+      inset:0;
+
+      width:100%;
+      height:100%;
+
+      display:block;
+
+      object-fit:cover;
+
+      transition:
+        transform .45s ease;
+    }
+
+    .gallery-item:hover img{
+      transform:scale(1.05);
+    }
+
+    .gallery-item::after{
+      content:"";
+
+      position:absolute;
+
+      inset:0;
+
+      background:
+        linear-gradient(
+          to top,
+          rgba(0,0,0,.72),
+          rgba(0,0,0,.04) 65%
+        );
+
+      pointer-events:none;
+    }
+
+    .gallery-caption{
+      position:absolute;
+
+      left:22px;
+      right:22px;
+      bottom:20px;
+
+      z-index:2;
+
+      color:white;
+    }
+
+    .gallery-caption strong{
+      display:block;
+
+      font-size:17px;
+      font-weight:800;
+
+      line-height:1.25;
+    }
+
+    .gallery-caption small{
+      display:block;
+
+      margin-top:3px;
+
+      color:#d8e8e4;
+
+      font-size:11px;
+      font-weight:700;
+
+      letter-spacing:.5px;
+    }
+
+
+    /* =====================================================
+       DYNAMIC GALLERY SIZES
+    ====================================================== */
+
+    .gallery-item:nth-child(4n + 1){
+      grid-column:span 7;
+      grid-row:span 2;
+    }
+
+    .gallery-item:nth-child(4n + 2){
+      grid-column:span 5;
+    }
+
+    .gallery-item:nth-child(4n + 3){
+      grid-column:span 5;
+    }
+
+    .gallery-item:nth-child(4n + 4){
+      grid-column:span 12;
+    }
+
+
+    /* =====================================================
+       STATUS
+    ====================================================== */
+
+    .gallery-status{
+      padding:50px 25px;
+
+      text-align:center;
+
+      background:white;
+
+      border:1px solid #dfe9e6;
+
+      border-radius:22px;
+
+      color:#60726d;
+    }
+
+    .gallery-status strong{
+      color:#29453f;
+    }
+
+    .gallery-error{
+      color:#9a4038;
+    }
+
+
+    /* =====================================================
+       CTA
+    ====================================================== */
+
+    .booking-banner{
+      width:90%;
+      max-width:1200px;
+
+      margin:0 auto 75px;
+
+      padding:55px;
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      gap:30px;
+
+      border-radius:28px;
+
+      background:#0b3b35;
+
+      color:white;
+    }
+
+    .booking-banner h2{
+      margin:0;
+
+      font-family:"Playfair Display",Georgia,serif;
+
+      font-size:clamp(30px,4vw,48px);
+
+      line-height:1.05;
+    }
+
+    .booking-banner h2 em{
+      color:#bfe0d9;
+
+      font-style:italic;
+    }
+
+    .btn{
+      display:inline-flex;
+
+      align-items:center;
+      justify-content:center;
+
+      gap:10px;
+
+      padding:13px 18px;
+
+      border-radius:12px;
+
+      font-size:14px;
+      font-weight:800;
+
+      transition:.2s ease;
+    }
+
+    .btn-light{
+      background:white;
+      color:#0b3b35;
+    }
+
+    .btn-light:hover{
+      transform:translateY(-2px);
+    }
+
+
+    /* =====================================================
+       FOOTER
+    ====================================================== */
+
+    .footer{
+      padding:45px 5% 25px;
+
+      background:#082d28;
+
+      color:#dceae7;
+    }
+
+    .footer-top{
+      width:min(1200px,100%);
+
+      margin:auto;
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      gap:30px;
+    }
+
+    .brand-footer .brand-mark{
+      background:#d9eeea;
+      color:#0b3b35;
+    }
+
+    .brand-footer .brand-name{
+      color:white;
+    }
+
+    .brand-footer .brand-name b{
+      color:#bfe0d9;
+    }
+
+    .brand-footer .brand-name small{
+      color:#9fb7b1;
+    }
+
+    .footer p{
+      margin:0;
+
+      color:#abc1bc;
+
+      text-align:center;
+
+      font-size:14px;
+    }
+
+    .back-top{
+      color:#d9eeea;
+
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .footer-bottom{
+      width:min(1200px,100%);
+
+      margin:35px auto 0;
+
+      padding-top:20px;
+
+      display:flex;
+      flex-wrap:wrap;
+
+      justify-content:space-between;
+
+      gap:10px;
+
+      border-top:
+        1px solid
+        rgba(255,255,255,.12);
+
+      color:#91aaa4;
+
+      font-size:12px;
+    }
+
+    .developer-credit{
+      color:#b8cfca;
+
+      font-weight:700;
+    }
+
+
+    /* =====================================================
+       LIGHTBOX
+    ====================================================== */
+
+    .lightbox{
+      position:fixed;
+
+      inset:0;
+
+      z-index:5000;
+
+      display:none;
+
+      align-items:center;
+      justify-content:center;
+
+      padding:25px;
+
+      background:rgba(0,0,0,.88);
+    }
+
+    .lightbox.open{
+      display:flex;
+    }
+
+    .lightbox img{
+      max-width:94vw;
+      max-height:88vh;
+
+      object-fit:contain;
+
+      border-radius:12px;
+
+      box-shadow:
+        0 25px 70px rgba(0,0,0,.5);
+    }
+
+    .lightbox-caption{
+      position:absolute;
+
+      left:25px;
+      right:25px;
+      bottom:22px;
+
+      text-align:center;
+
+      color:white;
+
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .lightbox-close{
+      position:absolute;
+
+      top:20px;
+      right:25px;
+
+      width:48px;
+      height:48px;
+
+      border:0;
+
+      border-radius:50%;
+
+      background:white;
+      color:#0b3b35;
+
+      font-size:25px;
+
+      cursor:pointer;
+    }
+
+
+    /* =====================================================
+       MOBILE
+    ====================================================== */
+
+    @media(max-width:900px){
+
+      .topbar{
+        justify-content:center;
+        text-align:center;
+      }
+
+      .topbar span:nth-child(2){
+        display:none;
+      }
+
+      .menu-toggle{
+        display:block;
+      }
+
+      nav{
+        position:absolute;
+
+        top:78px;
+        left:0;
+        right:0;
+
+        display:none;
+
+        flex-direction:column;
+        align-items:stretch;
+
+        padding:15px 5% 20px;
+
+        background:white;
+
+        border-bottom:
+          1px solid #dce7e4;
+
+        box-shadow:
+          0 15px 30px rgba(0,0,0,.08);
+      }
+
+      nav.open{
+        display:flex;
+      }
+
+      nav a{
+        width:100%;
+      }
+
+      .hero{
+        min-height:470px;
+
+        padding:70px 6%;
+      }
+
+      .section{
+        width:90%;
+
+        padding:60px 0;
+      }
+
+      .destination-filters{
+        overflow-x:auto;
+
+        flex-wrap:nowrap;
+
+        padding-bottom:5px;
+
+        scrollbar-width:none;
+      }
+
+      .destination-filters::-webkit-scrollbar{
+        display:none;
+      }
+
+      .destination-filter{
+        flex-shrink:0;
+      }
+
+      .gallery-grid{
+        grid-template-columns:1fr 1fr;
+
+        grid-auto-rows:210px;
+      }
+
+      .gallery-item:nth-child(4n + 1){
+        grid-column:span 2;
+        grid-row:span 1;
+      }
+
+      .gallery-item:nth-child(4n + 2),
+      .gallery-item:nth-child(4n + 3){
+        grid-column:span 1;
+      }
+
+      .gallery-item:nth-child(4n + 4){
+        grid-column:span 2;
+      }
+
+      .booking-banner{
+        padding:40px 28px;
+
+        flex-direction:column;
+
+        align-items:flex-start;
+      }
+
+      .footer-top{
+        flex-direction:column;
+
+        align-items:flex-start;
+      }
+
+      .footer p{
+        text-align:left;
+      }
+
+    }
+
+
+    @media(max-width:600px){
+
+      .brand-name{
+        font-size:14px;
+      }
+
+      .brand-mark{
+        width:43px;
+        height:43px;
+      }
+
+      .hero h1{
+        font-size:45px;
+      }
+
+      .hero p{
+        font-size:15px;
+      }
+
+      .gallery-grid{
+        display:block;
+      }
+
+      .gallery-item{
+        min-height:260px;
+
+        margin-bottom:15px;
+      }
+
+      .gallery-item:last-child{
+        margin-bottom:0;
+      }
+
+      .lightbox{
+        padding:15px;
+      }
+
+      .lightbox-close{
+        top:15px;
+        right:15px;
+      }
+
+      .lightbox-caption{
+        left:15px;
+        right:15px;
+        bottom:15px;
+      }
+
+      .footer-bottom{
+        flex-direction:column;
+      }
+
+    }
+
+  </style></head><body>  <!-- =====================================================
+       TOP BAR
+  ====================================================== -->  <div class="topbar"><span>
+  ✦ Discover Bangladesh with RHS
+</span>
+
+<span>
+  Easy booking · Friendly service · Memorable journeys
+</span>
+
+  </div>  <!-- =====================================================
+       HEADER
+  ====================================================== -->  <header class="header"><a
+  class="brand"
+  href="index.html"
+  aria-label="RHS TOUR AND TRAVELS home"
+>
+
+  <span class="brand-mark">
+    RHS
+  </span>
+
+  <span class="brand-name">
+
+    RHS TOUR <b>& TRAVELS</b>
+
+    <small>
+      YOUR JOURNEY, OUR CARE
+    </small>
+
+  </span>
+
+</a>
+
+
+<button
+  class="menu-toggle"
+  id="menuToggle"
+  type="button"
+  aria-label="Open menu"
+>
+  ☰
+</button>
+
+
+<nav id="nav">
+
+  <a href="index.html">
+    Home
+  </a>
+
+  <a href="packages.html">
+    Tour Packages
+  </a>
+
+  <a href="index.html#about">
+    About Us
+  </a>
+
+  <a href="gallery.html">
+    Gallery
+  </a>
+
+  <a href="enquiry.html">
+    Enquiry
+  </a>
+
+  <a href="contact.html">
+    Contact
+  </a>
+
+  <a
+    class="nav-cta"
+    href="booking.html"
+  >
+    Book Now
+    <span>↗</span>
+  </a>
+
+</nav>
+
+  </header>  <!-- =====================================================
+       HERO
+  ====================================================== -->  <section class="hero"><div class="hero-content">
+
+  <div class="eyebrow light">
+    A GLIMPSE OF BANGLADESH
+  </div>
+
+  <h1>
+    See the places
+    <br>
+    <em>you'll remember.</em>
+  </h1>
+
+  <p>
+    Explore beautiful landscapes, peaceful escapes
+    and unforgettable moments from the journeys
+    of RHS TOUR AND TRAVELS.
+  </p>
+
+</div>
+
+  </section>  <!-- =====================================================
+       GALLERY
+  ====================================================== -->  <main class="section"><div class="section-head">
+
+  <div class="eyebrow">
+    TRAVEL STORIES
+  </div>
+
+  <h2>
+    Places that make you
+    <em>feel alive.</em>
+  </h2>
+
+  <p id="galleryIntro">
+    Choose a destination and explore moments
+    captured by RHS TOUR AND TRAVELS.
+  </p>
+
+</div>
+
+
+<!-- ===================================================
+     DESTINATION FILTERS
+==================================================== -->
+
+<div class="destination-area">
+
+  <span class="filter-label">
+    Explore by destination
+  </span>
+
+  <div
+    class="destination-filters"
+    id="destinationFilters"
+  >
+
+    <button
+      class="destination-filter active"
+      data-destination="all"
+      type="button"
+    >
+      All Destinations
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- ===================================================
+     GALLERY GRID
+==================================================== -->
+
+<div
+  class="gallery-grid"
+  id="galleryGrid"
+>
+
+  <div class="gallery-status">
+    Loading gallery...
+  </div>
+
+</div>
+
+  </main>  <!-- =====================================================
+       BOOKING CTA
+  ====================================================== -->  <section class="booking-banner"><div>
+
+  <div class="eyebrow light">
+    READY FOR YOUR OWN STORY?
+  </div>
+
+  <h2>
+    Your next adventure
+    <br>
+    <em>starts here.</em>
+  </h2>
+
+</div>
+
+<a
+  class="btn btn-light"
+  href="packages.html"
+>
+  Explore Packages
+  <span>→</span>
+</a>
+
+  </section>  <!-- =====================================================
+       FOOTER
+  ====================================================== -->  <footer class="footer"><div class="footer-top">
+
+  <a
+    class="brand brand-footer"
+    href="index.html"
+  >
+
+    <span class="brand-mark">
+      RHS
+    </span>
+
+    <span class="brand-name">
+
+      RHS TOUR
+      <b>& TRAVELS</b>
+
+      <small>
+        YOUR JOURNEY, OUR CARE
+      </small>
+
+    </span>
+
+  </a>
+
+
+  <p>
+    Explore more.
+    Experience more.
+    <br>
+    Make memories with RHS.
+  </p>
+
+
+  <a
+    href="#top"
+    class="back-top"
+    onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"
+  >
+    Back to top ↑
+  </a>
+
+</div>
+
+
+<div class="footer-bottom">
+
+  <span>
+    ©
+    <span id="year"></span>
+    RHS TOUR AND TRAVELS.
+    All rights reserved.
+  </span>
+
+  <span>
+    Made for curious travellers in Bangladesh.
+  </span>
+
+  <span class="developer-credit">
+    Developed by RIFAT HASAN SRIJON
+  </span>
+
+</div>
+
+  </footer>  <!-- =====================================================
+       LIGHTBOX
+  ====================================================== -->  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Gallery image viewer"
+  ><button
+  class="lightbox-close"
+  id="lightboxClose"
+  type="button"
+  aria-label="Close image"
+>
+  ×
+</button>
+
+<img
+  id="lightboxImage"
+  src=""
+  alt="RHS TOUR AND TRAVELS gallery image"
+>
+
+<div
+  class="lightbox-caption"
+  id="lightboxCaption"
+></div>
+
+  </div>  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->  <script>
+
+    /* =====================================================
+       ELEMENTS
+    ====================================================== */
+
+    const galleryGrid =
+      document.getElementById("galleryGrid");
+
+    const destinationFilters =
+      document.getElementById(
+        "destinationFilters"
+      );
+
+    const galleryIntro =
+      document.getElementById(
+        "galleryIntro"
+      );
+
+    const menuToggle =
+      document.getElementById(
+        "menuToggle"
+      );
+
+    const nav =
+      document.getElementById("nav");
+
+    const lightbox =
+      document.getElementById("lightbox");
+
+    const lightboxImage =
+      document.getElementById(
+        "lightboxImage"
+      );
+
+    const lightboxCaption =
+      document.getElementById(
+        "lightboxCaption"
+      );
+
+    const lightboxClose =
+      document.getElementById(
+        "lightboxClose"
+      );
+
+
+    /* =====================================================
+       STATE
+    ====================================================== */
+
+    let gallery = [];
+
+    let destinations = [];
+
+    let activeDestination = "all";
+
+
+    /* =====================================================
+       YEAR
+    ====================================================== */
+
+    document.getElementById(
+      "year"
+    ).textContent =
+      new Date().getFullYear();
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    menuToggle.addEventListener(
+      "click",
+      function(){
+
+        nav.classList.toggle("open");
+
+      }
+    );
+
+
+    nav.querySelectorAll("a").forEach(
+      function(link){
+
+        link.addEventListener(
+          "click",
+          function(){
+
+            nav.classList.remove("open");
+
+          }
+        );
+
+      }
+    );
+
+
+    /* =====================================================
+       ESCAPE HTML
+    ====================================================== */
+
+    function escapeHtml(value){
+
+      return String(value ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+    }
+
+
+    /* =====================================================
+       DESTINATION NAME
+    ====================================================== */
+
+    function getDestinationName(
+      destinationId
+    ){
+
+      if(!destinationId){
+        return "";
+      }
+
+      const destination =
+        destinations.find(
+          function(item){
+
+            return String(item.id) ===
+              String(destinationId);
+
+          }
+        );
+
+      return destination
+        ? destination.name
+        : "";
+
+    }
+
+
+    /* =====================================================
+       DESTINATION FILTERS
+    ====================================================== */
+
+    function renderDestinationFilters(){
+
+      const activeDestinations =
+        destinations.filter(
+          function(item){
+
+            return Number(item.active) !== 0;
+
+          }
+        );
+
+
+      destinationFilters.innerHTML = `
+
+        <button
+          class="destination-filter ${
+            activeDestination === "all"
+              ? "active"
+              : ""
+          }"
+          data-destination="all"
+          type="button"
+        >
+          All Destinations
+        </button>
+
+        ${
+          activeDestinations.map(
+            function(destination){
+
+              const isActive =
+                String(
+                  activeDestination
+                ) ===
+                String(
+                  destination.id
+                );
+
+
+              return `
+
+                <button
+                  class="destination-filter ${
+                    isActive
+                      ? "active"
+                      : ""
+                  }"
+                  data-destination="${escapeHtml(
+                    destination.id
+                  )}"
+                  type="button"
+                >
+                  ${escapeHtml(
+                    destination.name
+                  )}
+                </button>
+
+              `;
+
+            }
+          ).join("")
+        }
+
+      `;
+
+
+      destinationFilters
+        .querySelectorAll(
+          ".destination-filter"
+        )
+        .forEach(
+          function(button){
+
+            button.addEventListener(
+              "click",
+              function(){
+
+                activeDestination =
+                  button.dataset.destination ||
+                  "all";
+
+                renderDestinationFilters();
+
+                updateGalleryIntro();
+
+                renderGallery();
+
+              }
+            );
+
+          }
+        );
+
+    }
+
+
+    /* =====================================================
+       GALLERY INTRO
+    ====================================================== */
+
+    function updateGalleryIntro(){
+
+      if(
+        activeDestination === "all"
+      ){
+
+        galleryIntro.textContent =
+          "Choose a destination and explore moments captured by RHS TOUR AND TRAVELS.";
+
+        return;
+
+      }
+
+
+      const destinationName =
+        getDestinationName(
+          activeDestination
+        );
+
+
+      if(destinationName){
+
+        galleryIntro.textContent =
+          "Explore beautiful moments from " +
+          destinationName +
+          " with RHS TOUR AND TRAVELS.";
+
+      }
+
+    }
+
+
+    /* =====================================================
+       RENDER GALLERY
+    ====================================================== */
+
+    function renderGallery(){
+
+      const list =
+        gallery.filter(
+          function(item){
+
+            if(
+              activeDestination === "all"
+            ){
+
+              return true;
+
+            }
+
+
+            return String(
+              item.destination_id || ""
+            ) ===
+            String(
+              activeDestination
+            );
+
+          }
+        );
+
+
+      if(!list.length){
+
+        galleryGrid.innerHTML = `
+
+          <div class="gallery-status">
+
+            <strong>
+              No gallery photos found.
+            </strong>
+
+            <br>
+
+            Try another destination.
+
+          </div>
+
+        `;
+
+        return;
+
+      }
+
+
+      galleryGrid.innerHTML =
+        list.map(
+          function(item){
+
+            const image =
+              item.image ||
+              item.image_url ||
+              "";
+
+
+            const caption =
+              item.caption ||
+              item.title ||
+              "RHS TOUR AND TRAVELS";
+
+
+            const destinationName =
+              getDestinationName(
+                item.destination_id
+              );
+
+
+            if(!image){
+              return "";
+            }
+
+
+            return `
+
+              <article
+                class="gallery-item"
+                data-image="${escapeHtml(image)}"
+                data-caption="${escapeHtml(caption)}"
+              >
+
+                <img
+                  src="${escapeHtml(image)}"
+                  alt="${escapeHtml(caption)}"
+                  loading="lazy"
+                >
+
+                <div class="gallery-caption">
+
+                  <strong>
+                    ${escapeHtml(caption)}
+                  </strong>
+
+                  ${
+                    destinationName
+                      ? `
+                        <small>
+                          ${escapeHtml(
+                            destinationName
+                          )}
+                        </small>
+                      `
+                      : ""
+                  }
+
+                </div>
+
+              </article>
+
+            `;
+
+          }
+        )
+        .join("");
+
+
+      attachGalleryEvents();
+
+    }
+
+
+    /* =====================================================
+       GALLERY EVENTS
+    ====================================================== */
+
+    function attachGalleryEvents(){
+
+      galleryGrid
+        .querySelectorAll(
+          ".gallery-item"
+        )
+        .forEach(
+          function(item){
+
+            item.addEventListener(
+              "click",
+              function(){
+
+                const image =
+                  item.dataset.image || "";
+
+
+                const caption =
+                  item.dataset.caption ||
+                  "";
+
+
+                lightboxImage.src =
+                  image;
+
+
+                lightboxImage.alt =
+                  caption ||
+                  "RHS TOUR AND TRAVELS gallery image";
+
+
+                lightboxCaption.textContent =
+                  caption;
+
+
+                lightbox.classList.add(
+                  "open"
+                );
+
+
+                document.body.classList.add(
+                  "lightbox-open"
+                );
+
+              }
+            );
+
+          }
+        );
+
+    }
+
+
+    /* =====================================================
+       CLOSE LIGHTBOX
+    ====================================================== */
+
+    function closeLightbox(){
+
+      lightbox.classList.remove(
+        "open"
+      );
+
+
+      lightboxImage.src = "";
+
+
+      lightboxCaption.textContent =
+        "";
+
+
+      document.body.classList.remove(
+        "lightbox-open"
+      );
+
+    }
+
+
+    lightboxClose.addEventListener(
+      "click",
+      closeLightbox
+    );
+
+
+    lightbox.addEventListener(
+      "click",
+      function(event){
+
+        if(
+          event.target === lightbox
+        ){
+
+          closeLightbox();
+
+        }
+
+      }
+    );
+
+
+    document.addEventListener(
+      "keydown",
+      function(event){
+
+        if(
+          event.key === "Escape"
+        ){
+
+          closeLightbox();
+
+        }
+
+      }
+    );
+
+
+    /* =====================================================
+       LOAD DESTINATIONS
+    ====================================================== */
+
+    async function loadDestinations(){
+
+      try{
+
+        const response =
+          await fetch(
+            "/api/destinations"
+          );
+
+
+        if(!response.ok){
+
+          throw new Error(
+            "Failed to load destinations"
+          );
+
+        }
+
+
+        const data =
+          await response.json();
+
+
+        destinations =
+          Array.isArray(data)
+            ? data
+            : Array.isArray(
+                data.destinations
+              )
+              ? data.destinations
+              : [];
+
+
+        renderDestinationFilters();
+
+        updateGalleryIntro();
+
+      }catch(error){
+
+        console.error(
+          "Destination loading error:",
+          error
+        );
+
+
+        destinations = [];
+
+        renderDestinationFilters();
+
+      }
+
+    }
+
+
+    /* =====================================================
+       LOAD GALLERY
+    ====================================================== */
+
+    async function loadGallery(){
+
+      try{
+
+        const response =
+          await fetch(
+            "/api/gallery"
+          );
+
+
+        if(!response.ok){
+
+          throw new Error(
+            "Failed to load gallery"
+          );
+
+        }
+
+
+        const data =
+          await response.json();
+
+
+        gallery =
+          Array.isArray(data)
+            ? data
+            : Array.isArray(
+                data.gallery
+              )
+              ? data.gallery
+              : [];
+
+
+        renderGallery();
+
+      }catch(error){
+
+        console.error(
+          "Gallery loading error:",
+          error
+        );
+
+
+        galleryGrid.innerHTML = `
+
+          <div class="
+            gallery-status
+            gallery-error
+          ">
+
+            <strong>
+              Unable to load the gallery.
+            </strong>
+
+            <br>
+
+            Please refresh the page or contact
+            RHS TOUR AND TRAVELS.
+
+          </div>
+
+        `;
+
+      }
+
+    }
+
+
+    /* =====================================================
+       READ DESTINATION FROM URL
+    ====================================================== */
+
+    function readDestinationFromUrl(){
+
+      const params =
+        new URLSearchParams(
+          window.location.search
+        );
+
+
+      const destination =
+        params.get(
+          "destination"
+        );
+
+
+      if(!destination){
+        return;
+      }
+
+
+      activeDestination =
+        destination;
+
+    }
+
+
+    /* =====================================================
+       START
+    ====================================================== */
+
+    async function start(){
+
+      readDestinationFromUrl();
+
+
+      await Promise.all([
+        loadDestinations(),
+        loadGallery()
+      ]);
+
+
+      renderDestinationFilters();
+
+      updateGalleryIntro();
+
+      renderGallery();
+
+    }
+
+
+    start();
+
+  </script></body>
+    </html>

@@ -1,12 +1,12 @@
-name = "rhs-tour-and-travels"
-main = "src/index.js"
+name = "rhs-tour-and-travelss"
+main = "index.js"
 compatibility_date = "2026-11-29"
 
 [assets]
-directory = "./public"
+directory = "."
 binding = "ASSETS"
 not_found_handling = "single-page-application"
-run_worker_first = ["/api/*"]
+
 [[d1_databases]]
 binding = "DB"
 database_name = "rhs-tour-bookings"

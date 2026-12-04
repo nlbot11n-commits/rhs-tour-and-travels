@@ -1,0 +1,1638 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Booking — RHS TOUR AND TRAVELS</title>
+
+  <meta
+    name="description"
+    content="Book your next journey with RHS TOUR AND TRAVELS."
+  >
+
+  <meta name="theme-color" content="#0b3b35">
+
+  <style>
+    *{
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      color:#172b28;
+      background:#f5f8f7;
+      line-height:1.6;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    button,
+    input,
+    select,
+    textarea{
+      font:inherit;
+    }
+
+    /* =========================
+       TOP BAR
+    ========================= */
+
+    .topbar{
+      background:#0b3b35;
+      color:#fff;
+      text-align:center;
+      padding:8px 15px;
+      font-size:13px;
+    }
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    .header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:#fff;
+      border-bottom:1px solid #e3ebe8;
+      box-shadow:0 3px 15px rgba(0,0,0,.06);
+    }
+
+    .header-inner{
+      max-width:1200px;
+      margin:auto;
+      min-height:76px;
+      padding:0 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      position:relative;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:#0b3b35;
+      white-space:nowrap;
+    }
+
+    .brand-mark{
+      width:42px;
+      height:42px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:#0b3b35;
+      color:#fff;
+      font-size:18px;
+      font-weight:800;
+    }
+
+    .brand-text{
+      line-height:1.15;
+    }
+
+    .brand-text strong{
+      display:block;
+      font-size:15px;
+      font-weight:800;
+    }
+
+    .brand-text span{
+      display:block;
+      margin-top:3px;
+      color:#71827e;
+      font-size:11px;
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+
+    nav a{
+      padding:10px 12px;
+      border-radius:10px;
+      color:#30433f;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    nav a:hover{
+      background:#eef5f2;
+      color:#0b3b35;
+    }
+
+    nav .nav-cta{
+      background:#0b3b35;
+      color:#fff;
+      padding:11px 16px;
+    }
+
+    .menu-btn{
+      display:none;
+      width:44px;
+      height:44px;
+      border:0;
+      border-radius:10px;
+      background:#eef5f2;
+      color:#0b3b35;
+      font-size:22px;
+      cursor:pointer;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero{
+      min-height:320px;
+      display:flex;
+      align-items:center;
+      background:
+        linear-gradient(
+          rgba(5,35,31,.75),
+          rgba(5,35,31,.75)
+        ),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=90")
+        center/cover no-repeat;
+    }
+
+    .hero-content{
+      width:min(100%,1200px);
+      margin:auto;
+      padding:70px 20px;
+      color:#fff;
+    }
+
+    .hero small{
+      display:inline-block;
+      margin-bottom:10px;
+      padding:6px 11px;
+      border-radius:999px;
+      background:rgba(255,255,255,.15);
+      font-weight:700;
+    }
+
+    .hero h1{
+      margin:0 0 12px;
+      font-size:clamp(34px,5vw,54px);
+      line-height:1.1;
+    }
+
+    .hero p{
+      max-width:650px;
+      margin:0;
+      color:#e6f0ed;
+      font-size:17px;
+    }
+
+    /* =========================
+       MAIN
+    ========================= */
+
+    .section{
+      padding:65px 20px;
+    }
+
+    .container{
+      width:min(100%,900px);
+      margin:auto;
+    }
+
+    .booking-card{
+      background:#fff;
+      border:1px solid #e0e9e6;
+      border-radius:22px;
+      padding:32px;
+      box-shadow:0 12px 35px rgba(20,50,45,.08);
+    }
+
+    .booking-card h2{
+      margin:0 0 8px;
+      color:#0b3b35;
+      font-size:29px;
+    }
+
+    .intro{
+      margin:0 0 28px;
+      color:#6d7d79;
+    }
+
+    /* =========================
+       FORM
+    ========================= */
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:7px;
+    }
+
+    .field.full{
+      grid-column:1/-1;
+    }
+
+    .field label{
+      color:#30433f;
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .required{
+      color:#b32626;
+    }
+
+    .field input,
+    .field select,
+    .field textarea{
+      width:100%;
+      border:1px solid #cbd9d5;
+      border-radius:12px;
+      background:#fff;
+      color:#172b28;
+      outline:none;
+    }
+
+    .field input,
+    .field select{
+      height:52px;
+      padding:0 15px;
+    }
+
+    .field textarea{
+      min-height:125px;
+      padding:13px 15px;
+      resize:vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus{
+      border-color:#0b3b35;
+      box-shadow:0 0 0 3px rgba(11,59,53,.08);
+    }
+
+    /* =========================
+       PACKAGE PRICE
+    ========================= */
+
+    .package-info{
+      display:none;
+      margin-top:18px;
+      padding:17px;
+      border-radius:13px;
+      background:#f1f8f5;
+      border:1px solid #d6e8e2;
+    }
+
+    .package-info.show{
+      display:block;
+    }
+
+    .package-info strong{
+      color:#0b3b35;
+    }
+
+    .package-price{
+      margin-top:4px;
+      color:#0b3b35;
+      font-size:18px;
+      font-weight:800;
+    }
+
+    /* =========================
+       NOTE
+    ========================= */
+
+    .note{
+      margin-top:20px;
+      padding:16px;
+      border-radius:13px;
+      background:#f8faf9;
+      border:1px solid #e1e9e7;
+      color:#647671;
+      font-size:13px;
+    }
+
+    .note strong{
+      color:#0b3b35;
+    }
+
+    /* =========================
+       BUTTON
+    ========================= */
+
+    .submit-btn{
+      width:100%;
+      min-height:54px;
+      margin-top:22px;
+      border:0;
+      border-radius:12px;
+      background:#0b3b35;
+      color:#fff;
+      font-size:16px;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .submit-btn:hover{
+      opacity:.93;
+    }
+
+    .submit-btn:disabled{
+      opacity:.6;
+      cursor:not-allowed;
+    }
+
+    /* =========================
+       STATUS
+    ========================= */
+
+    .status{
+      display:none;
+      margin-top:18px;
+      padding:16px;
+      border-radius:13px;
+      font-size:14px;
+    }
+
+    .status.show{
+      display:block;
+    }
+
+    .status.success{
+      background:#eef9f3;
+      border:1px solid #c7e6d4;
+      color:#17613b;
+    }
+
+    .status.error{
+      background:#fff1f1;
+      border:1px solid #f0c7c7;
+      color:#a12626;
+    }
+
+    .booking-result{
+      display:none;
+      margin-top:18px;
+      padding:20px;
+      border-radius:15px;
+      background:#f1f8f5;
+      border:1px solid #d6e8e2;
+      text-align:center;
+    }
+
+    .booking-result.show{
+      display:block;
+    }
+
+    .booking-result strong{
+      display:block;
+      color:#0b3b35;
+      font-size:14px;
+    }
+
+    .booking-number{
+      display:block;
+      margin:7px 0 16px;
+      color:#0b3b35;
+      font-size:25px;
+      font-weight:900;
+      letter-spacing:.04em;
+    }
+
+    .payment-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:48px;
+      padding:0 20px;
+      border-radius:11px;
+      background:#0b3b35;
+      color:#fff;
+      font-weight:800;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer{
+      background:#082f2a;
+      color:#dbe9e5;
+      padding:35px 20px;
+    }
+
+    .footer-inner{
+      width:min(100%,1200px);
+      margin:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:25px;
+    }
+
+    .footer-brand strong{
+      display:block;
+      color:#fff;
+      font-size:16px;
+    }
+
+    .footer-brand span{
+      display:block;
+      margin-top:4px;
+      color:#a9c0ba;
+      font-size:13px;
+    }
+
+    .footer-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:15px;
+      font-size:13px;
+    }
+
+    .footer-links a:hover{
+      color:#fff;
+    }
+
+    .copyright{
+      width:min(100%,1200px);
+      margin:25px auto 0;
+      padding-top:18px;
+      border-top:1px solid rgba(255,255,255,.1);
+      color:#9fb7b1;
+      font-size:12px;
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media(max-width:900px){
+
+      .menu-btn{
+        display:block;
+      }
+
+      nav{
+        display:none;
+        position:absolute;
+        left:15px;
+        right:15px;
+        top:72px;
+        padding:10px;
+        background:#fff;
+        border:1px solid #e1e9e7;
+        border-radius:15px;
+        box-shadow:0 15px 35px rgba(0,0,0,.12);
+        flex-direction:column;
+        align-items:stretch;
+      }
+
+      nav.open{
+        display:flex;
+      }
+
+      nav a{
+        width:100%;
+      }
+
+      nav .nav-cta{
+        text-align:center;
+      }
+    }
+
+    @media(max-width:650px){
+
+      .header-inner{
+        min-height:68px;
+      }
+
+      .brand-mark{
+        width:38px;
+        height:38px;
+      }
+
+      .brand-text strong{
+        font-size:13px;
+      }
+
+      .hero{
+        min-height:270px;
+      }
+
+      .hero-content{
+        padding:55px 20px;
+      }
+
+      .section{
+        padding:45px 15px;
+      }
+
+      .booking-card{
+        padding:22px 18px;
+      }
+
+      .form-grid{
+        grid-template-columns:1fr;
+      }
+
+      .field.full{
+        grid-column:auto;
+      }
+
+      .footer-inner{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    Explore Bangladesh • Travel with RHS TOUR AND TRAVELS
+  </div>
+
+
+  <header class="header">
+
+    <div class="header-inner">
+
+      <a class="brand" href="index.html">
+
+        <div class="brand-mark">
+          RHS
+        </div>
+
+        <div class="brand-text">
+          <strong>RHS TOUR AND TRAVELS</strong>
+          <span>Your Journey, Our Priority</span>
+        </div>
+
+      </a>
+
+
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        type="button"
+        aria-label="Open menu"
+      >
+        ☰
+      </button>
+
+
+      <nav id="nav">
+
+        <a href="index.html">
+          Home
+        </a>
+
+        <a href="packages.html">
+          Tour Packages
+        </a>
+
+        <a href="index.html#about">
+          About Us
+        </a>
+
+        <a href="gallery.html">
+          Gallery
+        </a>
+
+        <a href="enquiry.html">
+          Enquiry
+        </a>
+
+        <a href="contact.html">
+          Contact
+        </a>
+
+        <a
+          class="nav-cta"
+          href="booking.html"
+        >
+          Book Now ↗
+        </a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <small>Start Your Journey</small>
+
+      <h1>Book Your Trip</h1>
+
+      <p>
+        Choose your package, enter your travel details,
+        and continue to secure your booking.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- BOOKING -->
+
+  <main class="section">
+
+    <div class="container">
+
+      <div class="booking-card">
+
+        <h2>
+          Booking Details
+        </h2>
+
+        <p class="intro">
+          Please enter your information carefully.
+          Your booking request will be created before payment.
+        </p>
+
+
+        <form id="bookingForm" novalidate>
+
+          <div class="form-grid">
+
+
+            <!-- NAME -->
+
+            <div class="field">
+
+              <label for="customerName">
+                Full Name
+                <span class="required">*</span>
+              </label>
+
+              <input
+                id="customerName"
+                name="name"
+                type="text"
+                placeholder="Enter your full name"
+                autocomplete="name"
+              >
+
+            </div>
+
+
+            <!-- PHONE -->
+
+            <div class="field">
+
+              <label for="phone">
+                Phone Number
+                <span class="required">*</span>
+              </label>
+
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                placeholder="01XXXXXXXXX"
+                autocomplete="tel"
+              >
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="field full">
+
+              <label for="email">
+                Email Address
+              </label>
+
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+              >
+
+            </div>
+
+
+            <!-- PACKAGE -->
+
+            <div class="field full">
+
+              <label for="packageSelect">
+                Tour Package
+                <span class="required">*</span>
+              </label>
+
+              <select
+                id="packageSelect"
+                name="package"
+              >
+
+                <option value="">
+                  Loading tour packages...
+                </option>
+
+              </select>
+
+            </div>
+
+
+            <!-- DATE -->
+
+            <div class="field">
+
+              <label for="travelDate">
+                Travel Date
+                <span class="required">*</span>
+              </label>
+
+              <input
+                id="travelDate"
+                name="date"
+                type="date"
+              >
+
+            </div>
+
+
+            <!-- PEOPLE -->
+
+            <div class="field">
+
+              <label for="people">
+                Number of People
+                <span class="required">*</span>
+              </label>
+
+              <input
+                id="people"
+                name="people"
+                type="number"
+                min="1"
+                max="50"
+                value="1"
+              >
+
+            </div>
+
+
+            <!-- MESSAGE -->
+
+            <div class="field full">
+
+              <label for="message">
+                Additional Message
+              </label>
+
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Any questions or special requests?"
+              ></textarea>
+
+            </div>
+
+          </div>
+
+
+          <!-- PACKAGE INFO -->
+
+          <div
+            class="package-info"
+            id="packageInfo"
+          >
+
+            <strong id="packageInfoName">
+              —
+            </strong>
+
+            <div
+              class="package-price"
+              id="packageInfoPrice"
+            >
+              —
+            </div>
+
+          </div>
+
+
+          <div class="note">
+
+            <strong>
+              Payment:
+            </strong>
+
+            After your booking request is created,
+            you will continue to the payment page.
+            The advance amount and payment charges will
+            be calculated there.
+
+          </div>
+
+
+          <button
+            class="submit-btn"
+            id="submitBtn"
+            type="submit"
+          >
+            Continue to Payment →
+          </button>
+
+
+          <div
+            class="status"
+            id="status"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+
+          <div
+            class="booking-result"
+            id="bookingResult"
+          >
+
+            <strong>
+              Your Booking ID
+            </strong>
+
+            <span
+              class="booking-number"
+              id="bookingNumber"
+            >
+              —
+            </span>
+
+            <a
+              class="payment-btn"
+              id="paymentLink"
+              href="#"
+            >
+              Continue to Payment →
+            </a>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+
+        <strong>
+          RHS TOUR AND TRAVELS
+        </strong>
+
+        <span>
+          Your Journey, Our Priority
+        </span>
+
+      </div>
+
+
+      <div class="footer-links">
+
+        <a href="index.html">
+          Home
+        </a>
+
+        <a href="packages.html">
+          Packages
+        </a>
+
+        <a href="gallery.html">
+          Gallery
+        </a>
+
+        <a href="enquiry.html">
+          Enquiry
+        </a>
+
+        <a href="contact.html">
+          Contact
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+      © 2026 RHS TOUR AND TRAVELS.
+      All rights reserved.
+
+    </div>
+
+  </footer>
+
+
+  <script>
+
+    /* =========================
+       MOBILE MENU
+    ========================= */
+
+    const menuBtn =
+      document.getElementById("menuBtn");
+
+    const nav =
+      document.getElementById("nav");
+
+
+    menuBtn.addEventListener(
+      "click",
+      function(){
+
+        nav.classList.toggle("open");
+
+      }
+    );
+
+
+    nav.querySelectorAll("a").forEach(
+      function(link){
+
+        link.addEventListener(
+          "click",
+          function(){
+
+            nav.classList.remove("open");
+
+          }
+        );
+
+      }
+    );
+
+
+    /* =========================
+       ELEMENTS
+    ========================= */
+
+    const form =
+      document.getElementById("bookingForm");
+
+    const packageSelect =
+      document.getElementById("packageSelect");
+
+    const customerName =
+      document.getElementById("customerName");
+
+    const phone =
+      document.getElementById("phone");
+
+    const email =
+      document.getElementById("email");
+
+    const travelDate =
+      document.getElementById("travelDate");
+
+    const people =
+      document.getElementById("people");
+
+    const message =
+      document.getElementById("message");
+
+    const submitBtn =
+      document.getElementById("submitBtn");
+
+    const status =
+      document.getElementById("status");
+
+    const bookingResult =
+      document.getElementById("bookingResult");
+
+    const bookingNumber =
+      document.getElementById("bookingNumber");
+
+    const paymentLink =
+      document.getElementById("paymentLink");
+
+    const packageInfo =
+      document.getElementById("packageInfo");
+
+    const packageInfoName =
+      document.getElementById("packageInfoName");
+
+    const packageInfoPrice =
+      document.getElementById("packageInfoPrice");
+
+
+    let packages = [];
+
+
+    /* =========================
+       HELPERS
+    ========================= */
+
+    function showStatus(text, type){
+
+      status.textContent = text;
+
+      status.className =
+        "status show " + type;
+
+    }
+
+
+    function hideStatus(){
+
+      status.textContent = "";
+
+      status.className = "status";
+
+    }
+
+
+    function money(value){
+
+      const number =
+        Number(value);
+
+      if(!Number.isFinite(number)){
+        return "Price to be confirmed";
+      }
+
+      return "৳" +
+        number.toLocaleString("en-BD") +
+        " / person";
+
+    }
+
+
+    /* =========================
+       LOAD PACKAGES
+    ========================= */
+
+    async function loadPackages(){
+
+      try{
+
+        const response =
+          await fetch("/api/packages");
+
+
+        const data =
+          await response.json();
+
+
+        if(!response.ok){
+
+          throw new Error(
+            data?.error ||
+            "Could not load packages."
+          );
+
+        }
+
+
+        packages =
+          Array.isArray(data)
+            ? data
+            : (
+                Array.isArray(data.packages)
+                  ? data.packages
+                  : (
+                      Array.isArray(data.results)
+                        ? data.results
+                        : []
+                    )
+              );
+
+
+        packageSelect.innerHTML =
+          '<option value="">Select a tour package</option>';
+
+
+        packages.forEach(
+          function(item){
+
+            const option =
+              document.createElement("option");
+
+
+            option.value =
+              item.id;
+
+
+            const price =
+              Number(item.price);
+
+
+            option.textContent =
+              Number.isFinite(price) && price > 0
+                ? item.name + " — ৳" +
+                  price.toLocaleString("en-BD")
+                : item.name;
+
+
+            packageSelect.appendChild(option);
+
+          }
+        );
+
+
+        if(!packages.length){
+
+          packageSelect.innerHTML =
+            '<option value="">No packages available</option>';
+
+        }
+
+
+        /* Support packages.html?package=ID */
+
+        const params =
+          new URLSearchParams(
+            window.location.search
+          );
+
+
+        const requestedPackage =
+          params.get("package");
+
+
+        if(requestedPackage){
+
+          const exists =
+            packages.some(
+              function(item){
+                return String(item.id) ===
+                  String(requestedPackage);
+              }
+            );
+
+
+          if(exists){
+
+            packageSelect.value =
+              requestedPackage;
+
+            updatePackageInfo();
+
+          }
+
+        }
+
+
+      }catch(error){
+
+        console.error(error);
+
+        packageSelect.innerHTML =
+          '<option value="">Unable to load packages</option>';
+
+
+        showStatus(
+          "Tour packages could not be loaded. Please refresh the page.",
+          "error"
+        );
+
+      }
+
+    }
+
+
+    /* =========================
+       PACKAGE INFORMATION
+    ========================= */
+
+    function updatePackageInfo(){
+
+      const selectedId =
+        packageSelect.value;
+
+
+      const selected =
+        packages.find(
+          function(item){
+            return String(item.id) ===
+              String(selectedId);
+          }
+        );
+
+
+      if(!selected){
+
+        packageInfo.classList.remove("show");
+
+        return;
+
+      }
+
+
+      packageInfoName.textContent =
+        selected.name || "Selected package";
+
+
+      packageInfoPrice.textContent =
+        money(selected.price);
+
+
+      packageInfo.classList.add("show");
+
+    }
+
+
+    packageSelect.addEventListener(
+      "change",
+      updatePackageInfo
+    );
+
+
+    /* =========================
+       FORM SUBMIT
+    ========================= */
+
+    form.addEventListener(
+      "submit",
+      async function(event){
+
+        event.preventDefault();
+
+        hideStatus();
+
+        bookingResult.classList.remove("show");
+
+
+        /*
+          IMPORTANT:
+          We manually read every field.
+          This avoids the old required-field problem.
+        */
+
+        const nameValue =
+          customerName.value.trim();
+
+        const phoneValue =
+          phone.value.trim();
+
+        const emailValue =
+          email.value.trim();
+
+        const packageId =
+          packageSelect.value.trim();
+
+        const dateValue =
+          travelDate.value.trim();
+
+        const peopleValue =
+          people.value.trim();
+
+        const messageValue =
+          message.value.trim();
+
+
+        /* =========================
+           CHECK REQUIRED FIELDS
+        ========================= */
+
+        if(!nameValue){
+
+          showStatus(
+            "Please enter your full name.",
+            "error"
+          );
+
+          customerName.focus();
+
+          return;
+
+        }
+
+
+        if(!phoneValue){
+
+          showStatus(
+            "Please enter your phone number.",
+            "error"
+          );
+
+          phone.focus();
+
+          return;
+
+        }
+
+
+        if(!packageId){
+
+          showStatus(
+            "Please select a tour package.",
+            "error"
+          );
+
+          packageSelect.focus();
+
+          return;
+
+        }
+
+
+        if(!dateValue){
+
+          showStatus(
+            "Please select your travel date.",
+            "error"
+          );
+
+          travelDate.focus();
+
+          return;
+
+        }
+
+
+        if(!peopleValue){
+
+          showStatus(
+            "Please enter the number of people.",
+            "error"
+          );
+
+          people.focus();
+
+          return;
+
+        }
+
+
+        const peopleNumber =
+          Number(peopleValue);
+
+
+        if(
+          !Number.isInteger(peopleNumber) ||
+          peopleNumber < 1 ||
+          peopleNumber > 50
+        ){
+
+          showStatus(
+            "Number of people must be between 1 and 50.",
+            "error"
+          );
+
+          people.focus();
+
+          return;
+
+        }
+
+
+        const selectedPackage =
+          packages.find(
+            function(item){
+              return String(item.id) ===
+                String(packageId);
+            }
+          );
+
+
+        if(!selectedPackage){
+
+          showStatus(
+            "Please select a valid tour package.",
+            "error"
+          );
+
+          packageSelect.focus();
+
+          return;
+
+        }
+
+
+        /* =========================
+           SUBMIT TO BACKEND
+        ========================= */
+
+        submitBtn.disabled = true;
+
+        submitBtn.textContent =
+          "Creating Booking...";
+
+
+        try{
+
+          const response =
+            await fetch(
+              "/api/bookings",
+              {
+                method:"POST",
+
+                headers:{
+                  "Content-Type":
+                    "application/json"
+                },
+
+                body:JSON.stringify({
+
+                  packageId:
+                    selectedPackage.id,
+
+                  packageName:
+                    selectedPackage.name,
+
+                  name:
+                    nameValue,
+
+                  phone:
+                    phoneValue,
+
+                  date:
+                    dateValue,
+
+                  people:
+                    peopleNumber,
+
+                  email:
+                    emailValue,
+
+                  message:
+                    messageValue
+
+                })
+
+              }
+            );
+
+
+          let data = null;
+
+
+          try{
+
+            data =
+              await response.json();
+
+          }catch{
+
+            data = null;
+
+          }
+
+
+          if(!response.ok){
+
+            throw new Error(
+              data?.error ||
+              "Booking could not be created."
+            );
+
+          }
+
+
+          const savedBookingId =
+            data?.bookingId ||
+            data?.booking_id ||
+            data?.id;
+
+
+          if(!savedBookingId){
+
+            throw new Error(
+              "Booking was created but no Booking ID was returned."
+            );
+
+          }
+
+
+          /* =========================
+             PAYMENT LINK
+          ========================= */
+
+          const price =
+            Number(
+              selectedPackage.price
+            );
+
+
+          const paymentUrl =
+            "payment.html?" +
+            "booking=" +
+            encodeURIComponent(
+              savedBookingId
+            ) +
+            "&package=" +
+            encodeURIComponent(
+              selectedPackage.name || ""
+            ) +
+            "&amount=" +
+            encodeURIComponent(
+              Number.isFinite(price)
+                ? price
+                : ""
+            ) +
+            "&name=" +
+            encodeURIComponent(
+              nameValue
+            ) +
+            "&phone=" +
+            encodeURIComponent(
+              phoneValue
+            );
+
+
+          bookingNumber.textContent =
+            savedBookingId;
+
+
+          paymentLink.href =
+            paymentUrl;
+
+
+          bookingResult.classList.add(
+            "show"
+          );
+
+
+          showStatus(
+            "Booking created successfully.",
+            "success"
+          );
+
+
+          bookingResult.scrollIntoView({
+            behavior:"smooth",
+            block:"center"
+          });
+
+
+        }catch(error){
+
+          console.error(error);
+
+
+          showStatus(
+            error.message ||
+            "Something went wrong. Please try again.",
+            "error"
+          );
+
+        }finally{
+
+          submitBtn.disabled = false;
+
+          submitBtn.textContent =
+            "Continue to Payment →";
+
+        }
+
+      }
+    );
+
+
+    /* =========================
+       START
+    ========================= */
+
+    loadPackages();
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="robots"
+    content="noindex,nofollow"
+  >
+
+  <title>RHS Tour & Travels — Payment Receipt</title>
+
+  <style>
+
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      padding:30px 15px;
+      background:
+        radial-gradient(
+          circle at top left,
+          #e7f3ff,
+          transparent 35%
+        ),
+        #f5f8fc;
+      color:#102f50;
+      font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+    }
+
+    .receipt{
+      width:100%;
+      max-width:850px;
+      margin:auto;
+      background:#ffffff;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:
+        0 20px 60px rgba(10,45,80,.15);
+    }
+
+    .header{
+      position:relative;
+      padding:38px 25px 45px;
+      text-align:center;
+      color:white;
+      background:
+        linear-gradient(
+          135deg,
+          #073b70,
+          #075c9c
+        );
+      overflow:hidden;
+    }
+
+    .header:before{
+      content:"";
+      position:absolute;
+      width:420px;
+      height:150px;
+      left:-100px;
+      bottom:-100px;
+      border-radius:50%;
+      background:#f39a22;
+      opacity:.9;
+    }
+
+    .header:after{
+      content:"";
+      position:absolute;
+      width:500px;
+      height:160px;
+      right:-160px;
+      bottom:-120px;
+      border-radius:50%;
+      background:#0b8b55;
+      opacity:.75;
+    }
+
+    .logo{
+      position:relative;
+      z-index:2;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:14px;
+      text-align:left;
+    }
+
+    .logo-mark{
+      width:76px;
+      height:76px;
+      border-radius:50%;
+      background:
+        linear-gradient(
+          145deg,
+          #f6a623,
+          #ffcc62
+        );
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#073b70;
+      font-size:30px;
+      font-weight:900;
+      box-shadow:
+        0 8px 25px rgba(0,0,0,.18);
+      border:5px solid rgba(255,255,255,.9);
+    }
+
+    .logo-text strong{
+      display:block;
+      font-size:34px;
+      line-height:1;
+      letter-spacing:2px;
+    }
+
+    .logo-text span{
+      display:block;
+      margin-top:5px;
+      font-size:14px;
+      font-weight:800;
+      letter-spacing:2px;
+    }
+
+    .tagline{
+      position:relative;
+      z-index:2;
+      margin:13px 0 0;
+      color:#ffd16f;
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    .confirmation{
+      position:relative;
+      z-index:2;
+      margin:30px auto 0;
+      max-width:620px;
+    }
+
+    .check{
+      width:66px;
+      height:66px;
+      margin:auto;
+      border-radius:50%;
+      background:#18a957;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:35px;
+      font-weight:900;
+      box-shadow:
+        0 10px 25px rgba(0,0,0,.18);
+    }
+
+    .confirmation h1{
+      margin:14px 0 6px;
+      font-size:32px;
+    }
+
+    .confirmation p{
+      margin:0;
+      font-size:15px;
+      opacity:.9;
+    }
+
+    .content{
+      padding:30px;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin:0 0 16px;
+      color:#073b70;
+    }
+
+    .section-title span{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:42px;
+      height:42px;
+      border-radius:12px;
+      background:#e9f3ff;
+      font-size:20px;
+    }
+
+    .section-title h2{
+      margin:0;
+      font-size:19px;
+    }
+
+    .details{
+      display:grid;
+      grid-template-columns:
+        repeat(2,minmax(0,1fr));
+      gap:15px;
+      margin-bottom:30px;
+    }
+
+    .detail{
+      padding:17px;
+      border:1px solid #dce9f5;
+      border-radius:15px;
+      background:#fbfdff;
+    }
+
+    .label{
+      display:block;
+      margin-bottom:6px;
+      color:#718096;
+      font-size:11px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.07em;
+    }
+
+    .value{
+      color:#102f50;
+      font-size:15px;
+      font-weight:700;
+      word-break:break-word;
+    }
+
+    .payment-box{
+      padding:22px;
+      border:2px solid #bde8cb;
+      border-radius:18px;
+      background:#f1fff5;
+      margin-bottom:25px;
+    }
+
+    .payment-grid{
+      display:grid;
+      grid-template-columns:
+        repeat(2,minmax(0,1fr));
+      gap:15px;
+    }
+
+    .paid{
+      margin-top:18px;
+      padding:16px;
+      border-radius:14px;
+      background:#dff8e7;
+      color:#087a3d;
+      text-align:center;
+      font-size:22px;
+      font-weight:900;
+      letter-spacing:1px;
+    }
+
+    .reference{
+      padding:18px;
+      margin-top:25px;
+      border-radius:15px;
+      background:#edf6ff;
+      text-align:center;
+    }
+
+    .reference small{
+      display:block;
+      color:#718096;
+      font-size:11px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    .reference strong{
+      display:block;
+      margin-top:7px;
+      color:#073b70;
+      font-size:20px;
+      letter-spacing:1px;
+      word-break:break-word;
+    }
+
+    .thank-you{
+      margin-top:30px;
+      padding:25px 20px;
+      border-radius:18px;
+      text-align:center;
+      background:
+        linear-gradient(
+          135deg,
+          #f4f9ff,
+          #eefbf5
+        );
+    }
+
+    .thank-you h2{
+      margin:0 0 8px;
+      color:#073b70;
+      font-size:21px;
+    }
+
+    .thank-you p{
+      margin:0;
+      color:#5d6b78;
+      font-size:14px;
+      line-height:1.7;
+    }
+
+    .footer{
+      padding:22px;
+      text-align:center;
+      color:#dcecff;
+      background:#073b70;
+    }
+
+    .footer strong{
+      display:block;
+      font-size:15px;
+    }
+
+    .footer span{
+      display:block;
+      margin-top:6px;
+      font-size:12px;
+      opacity:.8;
+    }
+
+    .actions{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      padding:25px 20px 0;
+    }
+
+    button{
+      border:0;
+      border-radius:12px;
+      padding:13px 22px;
+      cursor:pointer;
+      font-size:14px;
+      font-weight:800;
+    }
+
+    .print{
+      color:white;
+      background:#073b70;
+    }
+
+    .whatsapp{
+      color:white;
+      background:#159447;
+    }
+
+    .loading,
+    .error{
+      max-width:600px;
+      margin:80px auto;
+      padding:30px;
+      text-align:center;
+      background:white;
+      border-radius:20px;
+      box-shadow:
+        0 15px 40px rgba(0,0,0,.08);
+    }
+
+    .error{
+      color:#a51d2d;
+    }
+
+    @media(max-width:650px){
+
+      body{
+        padding:10px;
+      }
+
+      .receipt{
+        border-radius:18px;
+      }
+
+      .header{
+        padding:28px 15px 35px;
+      }
+
+      .logo{
+        gap:10px;
+      }
+
+      .logo-mark{
+        width:60px;
+        height:60px;
+        font-size:23px;
+      }
+
+      .logo-text strong{
+        font-size:27px;
+      }
+
+      .logo-text span{
+        font-size:10px;
+        letter-spacing:1px;
+      }
+
+      .confirmation h1{
+        font-size:25px;
+      }
+
+      .confirmation p{
+        font-size:13px;
+      }
+
+      .content{
+        padding:20px 15px;
+      }
+
+      .details,
+      .payment-grid{
+        grid-template-columns:1fr;
+      }
+
+      .detail{
+        padding:15px;
+      }
+
+      .actions{
+        padding:20px 10px 0;
+      }
+
+      button{
+        width:100%;
+      }
+
+    }
+
+    @media print{
+
+      body{
+        padding:0;
+        background:white;
+      }
+
+      .receipt{
+        max-width:none;
+        border-radius:0;
+        box-shadow:none;
+      }
+
+      .actions{
+        display:none;
+      }
+
+      .header{
+        print-color-adjust:exact;
+        -webkit-print-color-adjust:exact;
+      }
+
+      .footer{
+        print-color-adjust:exact;
+        -webkit-print-color-adjust:exact;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+<div id="app">
+
+  <div class="loading">
+    Loading your receipt…
+  </div>
+
+</div>
+
+
+<script>
+
+
+// ===================================================
+// HELPERS
+// ===================================================
+
+function escapeHtml(value){
+
+  return String(value ?? "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+
+}
+
+
+function paymentMethodLabel(method){
+
+  switch(
+    String(method || "").toLowerCase()
+  ){
+
+    case "bkash":
+      return "bKash";
+
+    case "nagad":
+      return "Nagad";
+
+    case "qr":
+      return "Bangla QR";
+
+    default:
+      return method || "Payment";
+
+  }
+
+}
+
+
+function formatDate(date){
+
+  if(!date){
+    return "—";
+  }
+
+  const parts =
+    String(date).split("-");
+
+  if(parts.length !== 3){
+    return escapeHtml(date);
+  }
+
+  return (
+    parts[2] +
+    "/" +
+    parts[1] +
+    "/" +
+    parts[0]
+  );
+
+}
+
+
+function formatDateTime(value){
+
+  if(!value){
+    return "—";
+  }
+
+  try{
+
+    return new Date(value)
+      .toLocaleString(
+        "en-BD",
+        {
+          dateStyle:"medium",
+          timeStyle:"short"
+        }
+      );
+
+  }catch{
+
+    return value;
+
+  }
+
+}
+
+
+function formatMoney(value){
+
+  const number = Number(value || 0);
+
+  return "৳" + number.toLocaleString("en-BD");
+
+}
+
+
+// ===================================================
+// LOAD RECEIPT
+// ===================================================
+
+async function loadReceipt(){
+
+  const params =
+    new URLSearchParams(
+      window.location.search
+    );
+
+  const token =
+    params.get("token");
+
+
+  if(!token){
+
+    showError(
+      "Receipt link is missing."
+    );
+
+    return;
+  }
+
+
+  try{
+
+    const response =
+      await fetch(
+        "/api/receipt?token=" +
+        encodeURIComponent(token)
+      );
+
+
+    const data =
+      await response.json();
+
+
+    if(!response.ok){
+
+      throw new Error(
+        data.error ||
+        "Could not load receipt."
+      );
+
+    }
+
+
+    /*
+      IMPORTANT:
+
+      Your index.js returns:
+
+      {
+        ok: true,
+        booking: {...}
+      }
+
+      So we use data.booking.
+    */
+
+    if(!data.booking){
+
+      throw new Error(
+        "Receipt data could not be loaded."
+      );
+
+    }
+
+
+    renderReceipt(
+      data.booking,
+      data.customization
+    );
+
+
+  }catch(error){
+
+    console.error(
+      "RECEIPT ERROR:",
+      error
+    );
+
+    showError(
+      error.message ||
+      "Could not load receipt."
+    );
+
+  }
+
+}
+
+
+// ===================================================
+// RENDER RECEIPT
+// ===================================================
+
+function renderReceipt(r, customization = {}){
+
+  const c = {
+    receipt_title: "Payment Confirmed!",
+    receipt_subtitle: "Your booking is confirmed and payment has been received.",
+    tagline: "Explore • Travel • Discover",
+    thank_you_title: "Thank you for choosing RHS TOUR & TRAVELS!",
+    thank_you_message: "We appreciate your trust in us. We look forward to serving you on your journey.",
+    custom_note: "",
+    terms: "",
+    footer_name: "RHS TOUR & TRAVELS",
+    footer_tagline: "Explore • Travel • Discover",
+    show_email: 1,
+    show_payment: 1,
+    show_reference: 1,
+    show_amounts: 0,
+    ...customization
+  };
+
+  const bookingId =
+    r.booking_id || "—";
+
+  const customerName =
+    r.customer_name || "—";
+
+  const phone =
+    r.phone || "—";
+
+  const email =
+    r.email || "";
+
+  const packageName =
+    r.package_name || "—";
+
+  const travelDate =
+    r.travel_date || "";
+
+  const people =
+    Number(r.people) || 1;
+
+  const bookingCreatedAt =
+    r.created_at || "";
+
+  const paymentMethod =
+    r.payment_method || "";
+
+  const transactionId =
+    r.transaction_id || "—";
+
+  const paymentSubmittedAt =
+    r.payment_submitted_at || "";
+
+  const paymentStatus =
+    r.payment_status || "unpaid";
+
+
+  document.title =
+    "RHS Tour & Travels — " +
+    bookingId;
+
+
+  document.getElementById(
+    "app"
+  ).innerHTML = `
+
+    <div class="receipt">
+
+
+      <!-- HEADER -->
+
+      <header class="header">
+
+
+        <div class="logo">
+
+
+          <div class="logo-mark">
+            RHS
+          </div>
+
+
+          <div class="logo-text">
+
+            <strong>
+              RHS
+            </strong>
+
+            <span>
+              ${escapeHtml(c.footer_name)}
+            </span>
+
+          </div>
+
+
+        </div>
+
+
+        <div class="tagline">
+          ${escapeHtml(c.tagline)}
+        </div>
+
+
+        <div class="confirmation">
+
+
+          <div class="check">
+            ✓
+          </div>
+
+
+          <h1>
+            ${escapeHtml(c.receipt_title)}
+          </h1>
+
+
+          <p>
+            ${escapeHtml(c.receipt_subtitle)}
+          </p>
+
+
+        </div>
+
+
+      </header>
+
+
+      <!-- CONTENT -->
+
+      <main class="content">
+
+
+        <!-- BOOKING DETAILS -->
+
+        <section>
+
+
+          <div class="section-title">
+
+            <span>
+              📋
+            </span>
+
+            <h2>
+              Booking Details
+            </h2>
+
+          </div>
+
+
+          <div class="details">
+
+
+            <div class="detail">
+
+              <span class="label">
+                Customer Name
+              </span>
+
+              <div class="value">
+                ${escapeHtml(
+                  customerName
+                )}
+              </div>
+
+            </div>
+
+
+            <div class="detail">
+
+              <span class="label">
+                Travel Date
+              </span>
+
+              <div class="value">
+                ${formatDate(
+                  travelDate
+                )}
+              </div>
+
+            </div>
+
+
+            <div class="detail">
+
+              <span class="label">
+                Phone
+              </span>
+
+              <div class="value">
+                ${escapeHtml(
+                  phone
+                )}
+              </div>
+
+            </div>
+
+
+            <div class="detail">
+
+              <span class="label">
+                Number of People
+              </span>
+
+              <div class="value">
+                ${escapeHtml(
+                  people
+                )} Person
+              </div>
+
+            </div>
+
+
+            <div class="detail">
+
+              <span class="label">
+                Tour Package
+              </span>
+
+              <div class="value">
+                ${escapeHtml(
+                  packageName
+                )}
+              </div>
+
+            </div>
+
+
+            <div class="detail">
+
+              <span class="label">
+                Booking Date
+              </span>
+
+              <div class="value">
+                ${formatDateTime(
+                  bookingCreatedAt
+                )}
+              </div>
+
+            </div>
+
+
+            ${
+              c.show_email && email
+              ? `
+
+                <div class="detail">
+
+                  <span class="label">
+                    Email
+                  </span>
+
+                  <div class="value">
+                    ${escapeHtml(
+                      email
+                    )}
+                  </div>
+
+                </div>
+
+              `
+              : ""
+            }
+
+
+          </div>
+
+
+        </section>
+
+
+        <!-- PAYMENT -->
+
+        ${c.show_payment ? `
+        <section>
+
+
+          <div class="section-title">
+
+            <span>
+              💳
+            </span>
+
+            <h2>
+              Payment Information
+            </h2>
+
+          </div>
+
+
+          <div class="payment-box">
+
+
+            <div class="payment-grid">
+
+
+              <div class="detail">
+
+                <span class="label">
+                  Payment Method
+                </span>
+
+                <div class="value">
+                  ${escapeHtml(
+                    paymentMethodLabel(
+                      paymentMethod
+                    )
+                  )}
+                </div>
+
+              </div>
+
+
+              <div class="detail">
+
+                <span class="label">
+                  Transaction ID
+                </span>
+
+                <div class="value">
+                  ${escapeHtml(
+                    transactionId
+                  )}
+                </div>
+
+              </div>
+
+
+              <div class="detail">
+
+                <span class="label">
+                  Payment Submitted
+                </span>
+
+                <div class="value">
+                  ${formatDateTime(
+                    paymentSubmittedAt
+                  )}
+                </div>
+
+              </div>
+
+
+              <div class="detail">
+
+                <span class="label">
+                  Payment Status
+                </span>
+
+                <div class="value">
+                  ${
+                    paymentStatus === "paid"
+                    ? "Confirmed / Paid"
+                    : escapeHtml(
+                        paymentStatus
+                      )
+                  }
+                </div>
+
+              </div>
+
+
+            </div>
+
+
+            <div class="paid">
+              ✓ PAYMENT PAID
+            </div>
+
+
+          </div>
+
+          ${c.show_amounts ? `
+          <div class="payment-box" style="margin-top:15px;">
+            <div class="payment-grid">
+              <div class="detail">
+                <span class="label">Total Amount</span>
+                <div class="value">${formatMoney(r.full_amount)}</div>
+              </div>
+              <div class="detail">
+                <span class="label">Amount Paid</span>
+                <div class="value">${formatMoney(r.advance_amount)}</div>
+              </div>
+              <div class="detail">
+                <span class="label">Due Amount</span>
+                <div class="value">${formatMoney(r.due_amount)}</div>
+              </div>
+            </div>
+          </div>
+          ` : ""}
+
+        </section>
+        ` : ""}
+
+
+        <!-- BOOKING REFERENCE -->
+
+        ${c.show_reference ? `
+        <div class="reference">
+
+
+          <small>
+            Booking Reference
+          </small>
+
+
+          <strong>
+            ${escapeHtml(
+              bookingId
+            )}
+          </strong>
+
+
+        </div>
+        ` : ""}
+
+        ${c.custom_note ? `
+        <div class="thank-you">
+          <h2>Note</h2>
+          <p>${escapeHtml(c.custom_note).replace(/\r?\n/g,"<br>")}</p>
+        </div>
+        ` : ""}
+
+        <!-- THANK YOU -->
+
+        <div class="thank-you">
+
+
+          <h2>
+            ${escapeHtml(c.thank_you_title)}
+          </h2>
+
+
+          <p>
+            ${escapeHtml(c.thank_you_message).replace(/\r?\n/g,"<br>")}
+          </p>
+
+
+        </div>
+
+        ${c.terms ? `
+        <div class="thank-you">
+          <h2>Terms & Conditions</h2>
+          <p>${escapeHtml(c.terms).replace(/\r?\n/g,"<br>")}</p>
+        </div>
+        ` : ""}
+
+
+        <!-- ACTIONS -->
+
+        <div class="actions">
+
+
+          <button
+            class="print"
+            onclick="window.print()"
+          >
+            🖨️ Print / Save PDF
+          </button>
+
+
+          <button
+            class="whatsapp"
+            id="whatsappButton"
+          >
+            📱 Send on WhatsApp
+          </button>
+
+
+        </div>
+
+
+      </main>
+
+
+      <!-- FOOTER -->
+
+      <footer class="footer">
+
+
+        <strong>
+          ${escapeHtml(c.footer_name)}
+        </strong>
+
+
+        <span>
+          ${escapeHtml(c.footer_tagline)}
+        </span>
+
+
+      </footer>
+
+
+    </div>
+
+  `;
+
+
+  // =================================================
+  // WHATSAPP
+  // =================================================
+
+  document
+    .getElementById(
+      "whatsappButton"
+    )
+    .addEventListener(
+      "click",
+      () => {
+
+
+        const receiptUrl =
+          window.location.href;
+
+
+        const message =
+          "Hello " +
+          customerName +
+          ",%0A%0A" +
+
+          "Your booking with RHS TOUR & TRAVELS has been confirmed.%0A%0A" +
+
+          "Booking Reference: " +
+          bookingId +
+          "%0A" +
+
+          "Package: " +
+          packageName +
+          "%0A" +
+
+          "Travel Date: " +
+          formatDate(
+            travelDate
+          ) +
+          "%0A" +
+
+          "Payment: PAID" +
+          "%0A%0A" +
+
+          "Your receipt:%0A" +
+          receiptUrl;
+
+
+        window.open(
+          "https://wa.me/?text=" +
+          message,
+          "_blank"
+        );
+
+
+      }
+    );
+
+}
+
+
+// ===================================================
+// ERROR
+// ===================================================
+
+function showError(message){
+
+  document.getElementById(
+    "app"
+  ).innerHTML = `
+
+    <div class="error">
+
+      <h2>
+        Receipt unavailable
+      </h2>
+
+      <p>
+        ${escapeHtml(
+          message
+        )}
+      </p>
+
+      <p>
+        Please contact RHS TOUR & TRAVELS
+        if you believe this is a mistake.
+      </p>
+
+    </div>
+
+  `;
+
+}
+
+
+// ===================================================
+// START
+// ===================================================
+
+loadReceipt();
+
+</script>
+
+
+</body>
+
+</html>

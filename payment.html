@@ -1,0 +1,1903 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Payment — RHS TOUR AND TRAVELS</title>
+
+  <meta
+    name="theme-color"
+    content="#0b3b35"
+  >
+
+  <meta
+    name="description"
+    content="Secure payment for RHS TOUR AND TRAVELS booking"
+  >
+
+  <link
+    rel="stylesheet"
+    href="styles.css"
+  >
+
+  <style>
+
+    body {
+      background: #f5f7f6;
+    }
+
+    .payment-page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 18px 70px;
+    }
+
+    .payment-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .payment-header h1 {
+      margin-bottom: 8px;
+    }
+
+    .payment-header p {
+      color: #666;
+    }
+
+    .payment-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+    }
+
+    .booking-summary {
+      display: grid;
+      gap: 12px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .summary-row:last-child {
+      border-bottom: 0;
+    }
+
+    .summary-label {
+      color: #777;
+    }
+
+    .summary-value {
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    /* =====================================================
+       PAYMENT AMOUNT BOX
+    ====================================================== */
+
+    .amount-box {
+      background: #eef8f5;
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+
+    .amount-box-title {
+      text-align: center;
+      font-weight: 800;
+      color: #0b3b35;
+      margin-bottom: 14px;
+      font-size: 18px;
+    }
+
+    .amount-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(11,59,53,.12);
+    }
+
+    .amount-row:last-child {
+      border-bottom: 0;
+    }
+
+    .amount-label {
+      color: #666;
+    }
+
+    .amount-value {
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .amount-row.total {
+      margin-top: 5px;
+      padding-top: 15px;
+      border-top: 2px solid rgba(11,59,53,.18);
+      font-size: 20px;
+    }
+
+    .amount-row.due {
+      font-size: 18px;
+    }
+
+    .amount-loading {
+      text-align: center;
+      color: #666;
+      padding: 8px;
+    }
+
+    .amount-error {
+      display: none;
+      text-align: center;
+      color: #a00000;
+      background: #fff0f0;
+      border-radius: 10px;
+      padding: 12px;
+      line-height: 1.5;
+    }
+
+    .payment-methods {
+      display: grid;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .payment-method {
+      width: 100%;
+      border: 1px solid #ddd;
+      background: #fff;
+      border-radius: 14px;
+      padding: 17px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 16px;
+      transition: .2s;
+    }
+
+    .payment-method:hover {
+      border-color: #0b3b35;
+      transform: translateY(-1px);
+    }
+
+    .payment-method strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .payment-method span {
+      color: #777;
+      font-size: 14px;
+    }
+
+    .payment-method.selected {
+      border: 2px solid #0b3b35;
+      background: #f1faf7;
+    }
+
+    .payment-details {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      background: #fafafa;
+      border-radius: 14px;
+    }
+
+    .payment-details.active {
+      display: block;
+    }
+
+    .payment-details h3 {
+      margin-top: 0;
+    }
+
+    .payment-info {
+      line-height: 1.7;
+    }
+
+    .copy-box {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .copy-box input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: white;
+      font-weight: 700;
+    }
+
+    .copy-box button {
+      border: 0;
+      padding: 0 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #0b3b35;
+      color: white;
+    }
+
+    .copy-box button:hover {
+      opacity: .9;
+    }
+
+    .qr-box {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .qr-box img {
+      display: block;
+      max-width: 320px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      background: white;
+    }
+
+    .notice {
+      background: #fff8e6;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 15px;
+      color: #725500;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .success-note {
+      background: #eef8f5;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 15px;
+      color: #0b3b35;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .transaction-section {
+      margin-top: 20px;
+      padding-top: 22px;
+      border-top: 1px solid #eee;
+    }
+
+    .transaction-section h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .transaction-section p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .transaction-form {
+      margin-top: 16px;
+    }
+
+    .transaction-form label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .transaction-form input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+      background: #fff;
+    }
+
+    .transaction-form input:focus {
+      border-color: #0b3b35;
+    }
+
+    .submit-payment-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 15px;
+      border: 0;
+      border-radius: 10px;
+      background: #0b3b35;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-payment-btn:hover {
+      opacity: .92;
+    }
+
+    .submit-payment-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .form-message {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      display: none;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .form-message.success {
+      display: block;
+      background: #eef8f5;
+      color: #0b3b35;
+    }
+
+    .form-message.error {
+      display: block;
+      background: #fff0f0;
+      color: #a00000;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      text-decoration: none;
+      color: #0b3b35;
+      font-weight: 700;
+    }
+
+    .disabled-method {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 600px) {
+
+      .payment-page {
+        padding-top: 25px;
+      }
+
+      .payment-card {
+        padding: 18px;
+      }
+
+      .summary-row {
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .summary-value {
+        text-align: left;
+      }
+
+      .copy-box {
+        flex-direction: column;
+      }
+
+      .copy-box button {
+        padding: 12px;
+      }
+
+      .amount-row {
+        font-size: 15px;
+      }
+
+      .amount-row.total {
+        font-size: 18px;
+      }
+
+      .amount-row.due {
+        font-size: 16px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<main class="payment-page">
+
+  <a
+    href="/"
+    class="back-link"
+  >
+    ← Back to website
+  </a>
+
+
+  <div class="payment-header">
+
+    <h1>
+      Complete Your Payment
+    </h1>
+
+    <p>
+      RHS TOUR AND TRAVELS
+    </p>
+
+  </div>
+
+
+  <!-- =====================================================
+       BOOKING SUMMARY
+  ====================================================== -->
+
+  <section class="payment-card">
+
+    <h2>
+      Booking Summary
+    </h2>
+
+    <div class="booking-summary">
+
+      <div class="summary-row">
+
+        <span class="summary-label">
+          Booking ID
+        </span>
+
+        <span
+          class="summary-value"
+          id="bookingId"
+        >
+          —
+        </span>
+
+      </div>
+
+
+      <div class="summary-row">
+
+        <span class="summary-label">
+          Package
+        </span>
+
+        <span
+          class="summary-value"
+          id="packageName"
+        >
+          —
+        </span>
+
+      </div>
+
+
+      <div class="summary-row">
+
+        <span class="summary-label">
+          Name
+        </span>
+
+        <span
+          class="summary-value"
+          id="customerName"
+        >
+          —
+        </span>
+
+      </div>
+
+
+      <div class="summary-row">
+
+        <span class="summary-label">
+          Phone
+        </span>
+
+        <span
+          class="summary-value"
+          id="customerPhone"
+        >
+          —
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         PAYMENT AMOUNT
+    ====================================================== -->
+
+    <div class="amount-box">
+
+      <div class="amount-box-title">
+        Payment Summary
+      </div>
+
+
+      <div
+        class="amount-loading"
+        id="amountLoading"
+      >
+        Loading payment amount...
+      </div>
+
+
+      <div
+        id="amountSummary"
+        style="display:none;"
+      >
+
+        <div class="amount-row">
+
+          <span class="amount-label">
+            Full Amount
+          </span>
+
+          <strong
+            class="amount-value"
+            id="fullAmount"
+          >
+            ৳0
+          </strong>
+
+        </div>
+
+
+        <div class="amount-row">
+
+          <span class="amount-label">
+            Advance (40%)
+          </span>
+
+          <strong
+            class="amount-value"
+            id="advanceAmount"
+          >
+            ৳0
+          </strong>
+
+        </div>
+
+
+        <div
+          class="amount-row"
+          id="cashoutFeeRow"
+          style="display:none;"
+        >
+
+          <span class="amount-label">
+            Cash-out Fee (2%)
+          </span>
+
+          <strong
+            class="amount-value"
+            id="cashoutFee"
+          >
+            ৳0
+          </strong>
+
+        </div>
+
+
+        <div class="amount-row total">
+
+          <span>
+            Total to Pay Now
+          </span>
+
+          <strong
+            class="amount-value"
+            id="payableAmount"
+          >
+            ৳0
+          </strong>
+
+        </div>
+
+
+        <div class="amount-row due">
+
+          <span>
+            Due After Advance
+          </span>
+
+          <strong
+            class="amount-value"
+            id="dueAmount"
+          >
+            ৳0
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <div
+        class="amount-error"
+        id="amountError"
+      ></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       PAYMENT METHODS
+  ====================================================== -->
+
+  <section class="payment-card">
+
+    <h2>
+      Choose Payment Method
+    </h2>
+
+
+    <div class="payment-methods">
+
+
+      <!-- BKASH -->
+
+      <button
+        type="button"
+        class="payment-method"
+        data-method="bkash"
+      >
+
+        <strong>
+          🟣 bKash
+        </strong>
+
+        <span>
+          Pay using your bKash Personal account
+        </span>
+
+      </button>
+
+
+      <!-- NAGAD -->
+
+      <button
+        type="button"
+        class="payment-method"
+        data-method="nagad"
+      >
+
+        <strong>
+          🟠 Nagad
+        </strong>
+
+        <span>
+          Pay using your Nagad Personal account
+        </span>
+
+      </button>
+
+
+      <!-- BANK -->
+
+      <button
+        type="button"
+        class="payment-method disabled-method"
+        disabled
+      >
+
+        <strong>
+          🏦 Bank Payment
+        </strong>
+
+        <span>
+          Bank payment will be available soon
+        </span>
+
+      </button>
+
+
+      <!-- BANGLA QR -->
+
+      <button
+        type="button"
+        class="payment-method"
+        data-method="qr"
+      >
+
+        <strong>
+          🇧🇩 Bangla QR
+        </strong>
+
+        <span>
+          Scan the QR code using a supported banking/payment app
+        </span>
+
+      </button>
+
+    </div>
+
+
+    <!-- =====================================================
+         BKASH DETAILS
+    ====================================================== -->
+
+    <div
+      class="payment-details"
+      id="bkashDetails"
+    >
+
+      <h3>
+        🟣 bKash Payment
+      </h3>
+
+
+      <div class="payment-info">
+
+        <p>
+          Send the required payment amount shown above to our bKash Personal number.
+        </p>
+
+
+        <p>
+          <strong>
+            bKash Personal Number
+          </strong>
+        </p>
+
+
+        <div class="copy-box">
+
+          <input
+            id="bkashNumber"
+            value="01826593290"
+            readonly
+          >
+
+
+          <button
+            type="button"
+            onclick="copyNumber('bkashNumber', this)"
+          >
+            Copy
+          </button>
+
+        </div>
+
+
+        <div class="notice">
+
+          <strong>
+            Important:
+          </strong>
+
+          <br>
+
+          For bKash, the 2% cash-out fee is included in the total payment.
+
+          Please send the exact amount shown as
+          <strong>Total to Pay Now</strong>.
+
+          After payment, keep your bKash Transaction ID.
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         NAGAD DETAILS
+    ====================================================== -->
+
+    <div
+      class="payment-details"
+      id="nagadDetails"
+    >
+
+      <h3>
+        🟠 Nagad Payment
+      </h3>
+
+
+      <div class="payment-info">
+
+        <p>
+          Send the required payment amount shown above to our Nagad Personal number.
+        </p>
+
+
+        <p>
+          <strong>
+            Nagad Personal Number
+          </strong>
+        </p>
+
+
+        <div class="copy-box">
+
+          <input
+            id="nagadNumber"
+            value="01826593290"
+            readonly
+          >
+
+
+          <button
+            type="button"
+            onclick="copyNumber('nagadNumber', this)"
+          >
+            Copy
+          </button>
+
+        </div>
+
+
+        <div class="notice">
+
+          <strong>
+            Important:
+          </strong>
+
+          <br>
+
+          For Nagad, the 2% cash-out fee is included in the total payment.
+
+          Please send the exact amount shown as
+          <strong>Total to Pay Now</strong>.
+
+          After payment, keep your Nagad Transaction ID.
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         BANGLA QR DETAILS
+    ====================================================== -->
+
+    <div
+      class="payment-details"
+      id="qrDetails"
+    >
+
+      <h3>
+        🇧🇩 Bangla QR
+      </h3>
+
+
+      <p>
+        Scan the QR code using a supported banking or payment app.
+      </p>
+
+
+      <div class="qr-box">
+
+        <img
+          src="https://i.ibb.co.com/yF9sGdGG/IMG-20261119-WA0000.jpg"
+          alt="RHS TOUR AND TRAVELS Bangla QR"
+        >
+
+      </div>
+
+
+      <div class="notice">
+
+        <strong>
+          Important:
+        </strong>
+
+        <br>
+
+        Please pay the exact
+        <strong>Advance (40%)</strong>
+        amount shown above.
+
+        After payment, keep your Transaction ID.
+
+      </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         TRANSACTION ID SUBMISSION
+    ====================================================== -->
+
+    <div class="transaction-section">
+
+      <h3>
+        Submit Payment Confirmation
+      </h3>
+
+
+      <p>
+        After completing your payment, enter the Transaction ID below.
+        Our team will manually verify your payment.
+      </p>
+
+
+      <form
+        id="transactionForm"
+        class="transaction-form"
+      >
+
+        <label for="transactionId">
+          Transaction ID
+        </label>
+
+
+        <input
+          type="text"
+          id="transactionId"
+          name="transactionId"
+          placeholder="Enter your Transaction ID"
+          maxlength="100"
+          autocomplete="off"
+          required
+        >
+
+
+        <button
+          type="submit"
+          class="submit-payment-btn"
+          id="submitPaymentBtn"
+        >
+          Submit Payment Confirmation
+        </button>
+
+
+        <div
+          id="transactionMessage"
+          class="form-message"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+      </form>
+
+    </div>
+
+
+    <div class="success-note">
+
+      Your booking has already been saved.
+
+      After making the payment, enter your Transaction ID above.
+
+      Our team will verify your payment and confirm your booking.
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<script>
+
+  // =====================================================
+  // URL PARAMETERS
+  // =====================================================
+
+  const params =
+    new URLSearchParams(
+      window.location.search
+    );
+
+
+  const bookingId =
+    params.get("booking") ||
+    params.get("booking_id") ||
+    "";
+
+
+  const packageNameFromUrl =
+    params.get("package") ||
+    "";
+
+
+  const amountFromUrl =
+    Number(
+      params.get("amount") || 0
+    );
+
+
+  const nameFromUrl =
+    params.get("name") ||
+    "";
+
+
+  const phoneFromUrl =
+    params.get("phone") ||
+    "";
+
+
+  // =====================================================
+  // ELEMENTS
+  // =====================================================
+
+  const bookingIdElement =
+    document.getElementById(
+      "bookingId"
+    );
+
+
+  const packageNameElement =
+    document.getElementById(
+      "packageName"
+    );
+
+
+  const customerNameElement =
+    document.getElementById(
+      "customerName"
+    );
+
+
+  const customerPhoneElement =
+    document.getElementById(
+      "customerPhone"
+    );
+
+
+  const amountLoading =
+    document.getElementById(
+      "amountLoading"
+    );
+
+
+  const amountSummary =
+    document.getElementById(
+      "amountSummary"
+    );
+
+
+  const amountError =
+    document.getElementById(
+      "amountError"
+    );
+
+
+  const fullAmountElement =
+    document.getElementById(
+      "fullAmount"
+    );
+
+
+  const advanceAmountElement =
+    document.getElementById(
+      "advanceAmount"
+    );
+
+
+  const cashoutFeeRow =
+    document.getElementById(
+      "cashoutFeeRow"
+    );
+
+
+  const cashoutFeeElement =
+    document.getElementById(
+      "cashoutFee"
+    );
+
+
+  const payableAmountElement =
+    document.getElementById(
+      "payableAmount"
+    );
+
+
+  const dueAmountElement =
+    document.getElementById(
+      "dueAmount"
+    );
+
+
+  // =====================================================
+  // AMOUNT VARIABLES
+  // =====================================================
+
+  let fullAmount = 0;
+
+  let advanceAmount = 0;
+
+  let dueAmount = 0;
+
+  let cashoutFee = 0;
+
+  let payableAmount = 0;
+
+
+  // =====================================================
+  // FORMAT MONEY
+  // =====================================================
+
+  function money(value) {
+
+    return (
+      "৳" +
+      Number(value || 0)
+        .toLocaleString("en-BD")
+    );
+
+  }
+
+
+  // =====================================================
+  // DISPLAY AMOUNT
+  // =====================================================
+
+  function updateAmountDisplay() {
+
+    fullAmountElement.textContent =
+      money(fullAmount);
+
+
+    advanceAmountElement.textContent =
+      money(advanceAmount);
+
+
+    cashoutFeeElement.textContent =
+      money(cashoutFee);
+
+
+    payableAmountElement.textContent =
+      money(payableAmount);
+
+
+    dueAmountElement.textContent =
+      money(dueAmount);
+
+
+    if (cashoutFee > 0) {
+
+      cashoutFeeRow.style.display =
+        "flex";
+
+    } else {
+
+      cashoutFeeRow.style.display =
+        "none";
+
+    }
+
+
+    amountLoading.style.display =
+      "none";
+
+
+    amountError.style.display =
+      "none";
+
+
+    amountSummary.style.display =
+      "block";
+
+  }
+
+
+  // =====================================================
+  // CALCULATE AMOUNT
+  // =====================================================
+
+  function calculatePayment(
+    paymentMethod = ""
+  ) {
+
+    // 40% advance
+
+    advanceAmount =
+      Math.round(
+        fullAmount * 0.40
+      );
+
+
+    // Remaining 60%
+
+    dueAmount =
+      Math.max(
+        0,
+        fullAmount -
+        advanceAmount
+      );
+
+
+    const method =
+      String(
+        paymentMethod || ""
+      )
+      .trim()
+      .toLowerCase();
+
+
+    // 2% cash-out fee for bKash/Nagad
+
+    if (
+      method === "bkash" ||
+      method === "nagad"
+    ) {
+
+      cashoutFee =
+        Math.round(
+          advanceAmount * 0.02
+        );
+
+    } else {
+
+      cashoutFee = 0;
+
+    }
+
+
+    payableAmount =
+      advanceAmount +
+      cashoutFee;
+
+
+    updateAmountDisplay();
+
+  }
+
+
+  // =====================================================
+  // SHOW URL INFORMATION
+  // =====================================================
+
+  bookingIdElement.textContent =
+    bookingId || "—";
+
+
+  packageNameElement.textContent =
+    packageNameFromUrl || "—";
+
+
+  customerNameElement.textContent =
+    nameFromUrl || "—";
+
+
+  customerPhoneElement.textContent =
+    phoneFromUrl || "—";
+
+
+  // =====================================================
+  // LOAD BOOKING INFORMATION
+  // =====================================================
+
+  async function loadPaymentInformation() {
+
+    if (!bookingId) {
+
+      amountLoading.style.display =
+        "none";
+
+
+      amountError.style.display =
+        "block";
+
+
+      amountError.textContent =
+        "Booking ID is missing. Please return to the booking page and try again.";
+
+      return;
+
+    }
+
+
+    try {
+
+      const response =
+        await fetch(
+          "/api/payment/info?booking_id=" +
+          encodeURIComponent(
+            bookingId
+          ),
+          {
+            method: "GET",
+
+            headers: {
+              "accept":
+                "application/json"
+            },
+
+            cache: "no-store"
+          }
+        );
+
+
+      const data =
+        await response.json().catch(
+          () => ({})
+        );
+
+
+      if (!response.ok) {
+
+        throw new Error(
+          data.error ||
+          "Unable to load payment information."
+        );
+
+      }
+
+
+      // =================================================
+      // GET BOOKING OBJECT
+      // =================================================
+
+      const booking =
+        data.booking ||
+        data.data?.booking ||
+        data;
+
+
+      // =================================================
+      // GET AMOUNTS OBJECT
+      // =================================================
+
+      const amounts =
+        data.amounts ||
+        data.data?.amounts ||
+        data;
+
+
+      // =================================================
+      // UPDATE BOOKING INFORMATION
+      // =================================================
+
+      if (
+        booking.package_name ||
+        booking.packageName
+      ) {
+
+        packageNameElement.textContent =
+          booking.package_name ||
+          booking.packageName;
+
+      }
+
+
+      if (
+        booking.customer_name ||
+        booking.customerName
+      ) {
+
+        customerNameElement.textContent =
+          booking.customer_name ||
+          booking.customerName;
+
+      }
+
+
+      if (booking.phone) {
+
+        customerPhoneElement.textContent =
+          booking.phone;
+
+      }
+
+
+      // =================================================
+      // GET FULL AMOUNT
+      // =================================================
+
+      fullAmount =
+        Number(
+          amounts.full_amount ??
+          amounts.fullAmount ??
+          booking.full_amount ??
+          booking.fullAmount ??
+          0
+        );
+
+
+      // =================================================
+      // OLD URL FALLBACK
+      // =================================================
+
+      if (
+        fullAmount <= 0 &&
+        amountFromUrl > 0
+      ) {
+
+        fullAmount =
+          amountFromUrl;
+
+      }
+
+
+      if (fullAmount <= 0) {
+
+        throw new Error(
+          "Package amount could not be found for this booking."
+        );
+
+      }
+
+
+      // =================================================
+      // CALCULATE BASE PAYMENT
+      // =================================================
+
+      calculatePayment();
+
+
+    } catch (error) {
+
+      console.error(
+        "PAYMENT INFO ERROR:",
+        error
+      );
+
+
+      amountLoading.style.display =
+        "none";
+
+
+      amountSummary.style.display =
+        "none";
+
+
+      amountError.style.display =
+        "block";
+
+
+      amountError.textContent =
+        error.message ||
+        "Unable to load payment amount.";
+
+    }
+
+  }
+
+
+  // =====================================================
+  // LOAD PAYMENT INFORMATION
+  // =====================================================
+
+  loadPaymentInformation();
+
+
+  // =====================================================
+  // PAYMENT METHODS
+  // =====================================================
+
+  const methods =
+    document.querySelectorAll(
+      ".payment-method[data-method]"
+    );
+
+
+  const details =
+    document.querySelectorAll(
+      ".payment-details"
+    );
+
+
+  let selectedPaymentMethod = "";
+
+
+  methods.forEach(
+    button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          const method =
+            button.dataset.method;
+
+
+          selectedPaymentMethod =
+            method;
+
+
+          // Remove selected state
+
+          methods.forEach(
+            item => {
+
+              item.classList.remove(
+                "selected"
+              );
+
+            }
+          );
+
+
+          // Hide all payment details
+
+          details.forEach(
+            item => {
+
+              item.classList.remove(
+                "active"
+              );
+
+            }
+          );
+
+
+          // Select current method
+
+          button.classList.add(
+            "selected"
+          );
+
+
+          // Show current details
+
+          const target =
+            document.getElementById(
+              method +
+              "Details"
+            );
+
+
+          if (target) {
+
+            target.classList.add(
+              "active"
+            );
+
+          }
+
+
+          // Recalculate payment
+
+          calculatePayment(
+            method
+          );
+
+        }
+      );
+
+    }
+  );
+
+
+  // =====================================================
+  // COPY PAYMENT NUMBER
+  // =====================================================
+
+  async function copyNumber(
+    id,
+    button
+  ) {
+
+    const input =
+      document.getElementById(id);
+
+
+    try {
+
+      await navigator.clipboard.writeText(
+        input.value
+      );
+
+
+      const oldText =
+        button.textContent;
+
+
+      button.textContent =
+        "Copied!";
+
+
+      setTimeout(
+        () => {
+
+          button.textContent =
+            oldText;
+
+        },
+        1500
+      );
+
+
+    } catch (error) {
+
+      input.select();
+
+
+      document.execCommand(
+        "copy"
+      );
+
+
+      button.textContent =
+        "Copied!";
+
+
+      setTimeout(
+        () => {
+
+          button.textContent =
+            "Copy";
+
+        },
+        1500
+      );
+
+    }
+
+  }
+
+
+  // =====================================================
+  // TRANSACTION FORM
+  // =====================================================
+
+  const transactionForm =
+    document.getElementById(
+      "transactionForm"
+    );
+
+
+  const transactionInput =
+    document.getElementById(
+      "transactionId"
+    );
+
+
+  const submitPaymentBtn =
+    document.getElementById(
+      "submitPaymentBtn"
+    );
+
+
+  const transactionMessage =
+    document.getElementById(
+      "transactionMessage"
+    );
+
+
+  // =====================================================
+  // SUBMIT PAYMENT
+  // =====================================================
+
+  transactionForm.addEventListener(
+    "submit",
+    async event => {
+
+      event.preventDefault();
+
+
+      // -------------------------------------------------
+      // BOOKING ID
+      // -------------------------------------------------
+
+      if (!bookingId) {
+
+        transactionMessage.className =
+          "form-message error";
+
+
+        transactionMessage.textContent =
+          "Booking ID is missing. Please return to the booking page and try again.";
+
+
+        return;
+
+      }
+
+
+      // -------------------------------------------------
+      // PAYMENT METHOD
+      // -------------------------------------------------
+
+      if (!selectedPaymentMethod) {
+
+        transactionMessage.className =
+          "form-message error";
+
+
+        transactionMessage.textContent =
+          "Please select the payment method you used.";
+
+
+        return;
+
+      }
+
+
+      // -------------------------------------------------
+      // AMOUNT
+      // -------------------------------------------------
+
+      if (
+        fullAmount <= 0 ||
+        advanceAmount <= 0
+      ) {
+
+        transactionMessage.className =
+          "form-message error";
+
+
+        transactionMessage.textContent =
+          "Payment amount is not available. Please refresh the page and try again.";
+
+
+        return;
+
+      }
+
+
+      // -------------------------------------------------
+      // TRANSACTION ID
+      // -------------------------------------------------
+
+      const transactionId =
+        transactionInput.value.trim();
+
+
+      if (
+        transactionId.length < 4 ||
+        transactionId.length > 100
+      ) {
+
+        transactionMessage.className =
+          "form-message error";
+
+
+        transactionMessage.textContent =
+          "Please enter a valid Transaction ID.";
+
+
+        return;
+
+      }
+
+
+      // -------------------------------------------------
+      // DISABLE BUTTON
+      // -------------------------------------------------
+
+      submitPaymentBtn.disabled =
+        true;
+
+
+      submitPaymentBtn.textContent =
+        "Submitting...";
+
+
+      transactionMessage.className =
+        "form-message";
+
+
+      transactionMessage.textContent =
+        "";
+
+
+      try {
+
+        // =================================================
+        // SUBMIT TO WORKER
+        // =================================================
+
+        const response =
+          await fetch(
+            "/api/payment/submit",
+            {
+              method: "POST",
+
+              headers: {
+                "content-type":
+                  "application/json"
+              },
+
+              body:
+                JSON.stringify({
+
+                  booking_id:
+                    bookingId,
+
+                  payment_method:
+                    selectedPaymentMethod,
+
+                  transaction_id:
+                    transactionId
+
+                })
+
+            }
+          );
+
+
+        // =================================================
+        // RESPONSE
+        // =================================================
+
+        const data =
+          await response.json().catch(
+            () => ({})
+          );
+
+
+        // =================================================
+        // ERROR
+        // =================================================
+
+        if (!response.ok) {
+
+          throw new Error(
+            data.error ||
+            "Unable to submit payment confirmation."
+          );
+
+        }
+
+
+        // =================================================
+        // SUCCESS
+        // =================================================
+
+        transactionMessage.className =
+          "form-message success";
+
+
+        transactionMessage.textContent =
+          "Payment confirmation submitted successfully. Our team will verify your payment and confirm your booking.";
+
+
+        transactionInput.value =
+          "";
+
+
+        submitPaymentBtn.textContent =
+          "Submitted ✓";
+
+
+        submitPaymentBtn.disabled =
+          true;
+
+
+      } catch (error) {
+
+        console.error(
+          "PAYMENT SUBMISSION ERROR:",
+          error
+        );
+
+
+        transactionMessage.className =
+          "form-message error";
+
+
+        transactionMessage.textContent =
+          error.message ||
+          "Something went wrong. Please try again.";
+
+
+        submitPaymentBtn.disabled =
+          false;
+
+
+        submitPaymentBtn.textContent =
+          "Submit Payment Confirmation";
+
+      }
+
+    }
+  );
+
+</script>
+
+</body>
+</html>

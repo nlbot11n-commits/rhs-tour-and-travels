@@ -1,37 +1,1577 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <meta name="robots" content="noindex,nofollow">
+
   <title>RHS Admin Dashboard</title>
+
   <link rel="stylesheet" href="admin.css">
+
+  <style>
+    /* =================================================
+       ADMIN 3-DOT MENU
+       ================================================= */
+
+    .admin-menu{
+      position:relative;
+      flex:0 0 auto;
+    }
+
+    .admin-menu summary{
+      list-style:none;
+      width:44px;
+      height:44px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid #dbe6e0;
+      border-radius:12px;
+      background:#fff;
+      color:#173d34;
+      cursor:pointer;
+      font-size:25px;
+      font-weight:900;
+      line-height:1;
+      user-select:none;
+    }
+
+    .admin-menu summary::-webkit-details-marker{
+      display:none;
+    }
+
+    .admin-menu summary:hover{
+      background:#f1f6f3;
+    }
+
+    .admin-menu[open] summary{
+      background:#e9f1ed;
+    }
+
+    .admin-menu-box{
+      position:absolute;
+      top:52px;
+      right:0;
+      z-index:1000;
+      width:280px;
+      padding:8px;
+      border:1px solid #dfe9e4;
+      border-radius:16px;
+      background:#fff;
+      box-shadow:0 18px 45px rgba(20,55,43,.16);
+    }
+
+    .admin-menu-title{
+      padding:10px 12px 8px;
+      color:#9a7340;
+      font-size:10px;
+      font-weight:900;
+      letter-spacing:.14em;
+    }
+
+    .admin-menu-link{
+      display:block;
+      padding:12px;
+      border-radius:10px;
+      color:#24483d;
+      text-decoration:none;
+      font-size:13px;
+      font-weight:800;
+    }
+
+    .admin-menu-link:hover{
+      background:#eef5f1;
+      color:#0b5b48;
+    }
+
+    .admin-menu-link small{
+      display:block;
+      margin-top:2px;
+      color:#87958e;
+      font-size:11px;
+      font-weight:500;
+    }
+
+    .dashboard-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      margin-bottom:20px;
+    }
+
+    .dashboard-top-left{
+      min-width:0;
+    }
+
+    .dashboard-top-left h1{
+      margin:0;
+      color:#173d34;
+      font-size:clamp(27px,4vw,38px);
+      line-height:1.15;
+    }
+
+    .dashboard-top-right{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .dashboard-top-right #logout{
+      white-space:nowrap;
+    }
+
+
+    /* =================================================
+       MENU NAVIGATION
+       ================================================= */
+
+    #customer-enquiry,
+    #receipt-customizer,
+    #destination-management,
+    #package-editing,
+    #new-package,
+    #gallery-editor{
+      scroll-margin-top:24px;
+    }
+
+
+    /* =================================================
+       DESTINATION MANAGEMENT
+       ================================================= */
+
+    .destination-list{
+      display:grid;
+      gap:12px;
+      margin-top:20px;
+    }
+
+    .destination-card{
+      display:grid;
+      grid-template-columns:90px 1fr auto;
+      gap:14px;
+      align-items:center;
+      padding:14px;
+      border:1px solid #e1ebe6;
+      border-radius:14px;
+      background:#fff;
+    }
+
+    .destination-card img{
+      width:90px;
+      height:65px;
+      object-fit:cover;
+      border-radius:9px;
+      background:#eef4f1;
+    }
+
+    .destination-card h3{
+      margin:0 0 4px;
+      color:#173d34;
+      font-size:16px;
+    }
+
+    .destination-card p{
+      margin:3px 0;
+      color:#687871;
+      font-size:12px;
+    }
+
+    .destination-card small{
+      color:#8a9892;
+    }
+
+    .destination-actions{
+      display:flex;
+      gap:7px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .destination-code{
+      display:inline-block;
+      margin-top:3px;
+      padding:3px 7px;
+      border-radius:6px;
+      background:#eef5f1;
+      color:#0b5b48;
+      font-size:10px;
+      font-weight:800;
+      letter-spacing:.04em;
+    }
+
+    .package-destination,
+    .gallery-destination{
+      display:inline-block;
+      margin-top:5px;
+      padding:3px 7px;
+      border-radius:6px;
+      background:#eef5f1;
+      color:#0b5b48;
+      font-size:10px;
+      font-weight:800;
+    }
+
+    .empty-state{
+      padding:20px;
+      border:1px dashed #d7e3dd;
+      border-radius:12px;
+      color:#718079;
+      text-align:center;
+    }
+
+
+    /* =================================================
+       BOOKING TABLE
+       ================================================= */
+
+    .booking-table-wrap{
+      overflow-x:auto;
+      -webkit-overflow-scrolling:touch;
+      width:100%;
+    }
+
+    .booking-table-wrap table{
+      min-width:1450px;
+    }
+
+    .booking-table-wrap th,
+    .booking-table-wrap td{
+      vertical-align:middle;
+      white-space:nowrap;
+    }
+
+    .booking-reference{
+      font-weight:800;
+      color:#0b5b48;
+    }
+
+    .booking-amount{
+      font-weight:800;
+      color:#173d34;
+    }
+
+    .booking-due{
+      font-weight:800;
+    }
+
+    .booking-status-select,
+    .booking-payment-select{
+      min-width:105px;
+      padding:7px 8px;
+      border:1px solid #d6e2dc;
+      border-radius:8px;
+      background:#fff;
+      color:#24483d;
+      font-size:12px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .booking-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      min-width:245px;
+    }
+
+    .booking-actions button{
+      padding:7px 9px;
+      border:1px solid #d6e2dc;
+      border-radius:8px;
+      background:#fff;
+      color:#24483d;
+      font-size:11px;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .booking-actions button:hover{
+      background:#eef5f1;
+      color:#0b5b48;
+    }
+
+    .booking-actions button.receipt{
+      background:#f5f8f6;
+    }
+
+    .booking-actions button.email{
+      background:#f8f7f2;
+    }
+
+    .booking-actions button.whatsapp{
+      background:#f1f8f3;
+    }
+
+    .booking-table-note{
+      margin:10px 0 0;
+      color:#7b8983;
+      font-size:11px;
+    }
+
+
+    /* =================================================
+       MOBILE
+       ================================================= */
+
+    @media(max-width:600px){
+
+      .dashboard-top{
+        align-items:flex-start;
+      }
+
+      .dashboard-top-right{
+        gap:6px;
+      }
+
+      .dashboard-top-right #logout{
+        display:none;
+      }
+
+      .admin-menu-box{
+        right:0;
+        width:250px;
+      }
+
+      .destination-card{
+        grid-template-columns:70px 1fr;
+      }
+
+      .destination-card img{
+        width:70px;
+        height:58px;
+      }
+
+      .destination-actions{
+        grid-column:1 / -1;
+        justify-content:flex-start;
+      }
+
+      .booking-table-wrap{
+        margin-left:-2px;
+        margin-right:-2px;
+      }
+
+      .booking-table-note{
+        display:block;
+      }
+
+    }
+  </style>
 </head>
+
 <body>
-  <main class="shell">
-    <header class="top"><a href="/" class="brand">RHS <span>TOUR & TRAVELS</span></a><span>PRIVATE ADMIN</span></header>
-    <section id="loginPanel" class="panel login">
-      <h1>Admin sign in</h1><p>Sign in with your authorized admin email and password.</p>
-      <form id="loginForm">
-        <label>Email<input name="email" type="email" autocomplete="username" required></label>
-        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-        <button type="submit">Sign in</button><p id="loginMessage" class="message" role="status"></p>
-      </form>
-    </section>
-    <section id="dashboard" hidden>
-      <div class="heading"><div><p class="eyebrow">RHS TOUR AND TRAVELS</p><h1>Booking dashboard</h1></div><button id="logout" class="secondary">Sign out</button></div>
-      <div class="stats">
-        <article class="panel"><small>Total enquiries</small><strong id="total">0</strong></article>
-        <article class="panel"><small>Pending</small><strong id="pending">0</strong></article>
-        <article class="panel"><small>Confirmed</small><strong id="confirmed">0</strong></article>
-        <article class="panel"><small>Cancelled</small><strong id="cancelled">0</strong></article>
+
+<main class="shell">
+
+  <!-- =====================================================
+       ADMIN HEADER
+       ===================================================== -->
+
+  <header class="top">
+
+    <a href="/" class="brand">
+      RHS <span>TOUR & TRAVELS</span>
+    </a>
+
+    <span>PRIVATE ADMIN</span>
+
+  </header>
+
+
+  <!-- =====================================================
+       LOGIN
+       ===================================================== -->
+
+  <section
+    id="loginPanel"
+    class="panel login"
+  >
+
+    <div class="login-brand">
+      RHS
+    </div>
+
+    <p class="eyebrow">
+      RHS TOUR AND TRAVELS
+    </p>
+
+    <h1>
+      Admin sign in
+    </h1>
+
+    <p>
+      Sign in with your authorized admin email and password.
+    </p>
+
+
+    <form id="loginForm">
+
+      <label>
+        Email
+
+        <input
+          name="email"
+          type="email"
+          autocomplete="username"
+          required
+        >
+      </label>
+
+
+      <label>
+        Password
+
+        <input
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+        >
+      </label>
+
+
+      <button type="submit">
+        Sign in
+      </button>
+
+
+      <p
+        id="loginMessage"
+        class="message"
+        role="status"
+      ></p>
+
+    </form>
+
+  </section>
+
+
+  <!-- =====================================================
+       ADMIN DASHBOARD
+       ===================================================== -->
+
+  <section
+    id="dashboard"
+    hidden
+  >
+
+    <div class="dashboard-top">
+
+      <div class="dashboard-top-left">
+
+        <p class="eyebrow">
+          RHS TOUR AND TRAVELS
+        </p>
+
+        <h1>
+          Admin Dashboard
+        </h1>
+
       </div>
-      <section class="panel">
-        <div class="table-head"><div><h2>Customer enquiries</h2><p>Update each enquiry after contacting the customer.</p></div><button id="refresh" class="secondary">Refresh</button></div>
-        <p id="loadMessage" class="message" role="status"></p>
-        <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Customer</th><th>Package</th><th>Travel date</th><th>People</th><th>Received</th><th>Status</th></tr></thead><tbody id="bookingRows"><tr><td colspan="7">Loading…</td></tr></tbody></table></div>
-      </section>
-      <p class="foot">Customer details are private. Only authorized staff should access this page.</p>
+
+
+      <div class="dashboard-top-right">
+
+        <button
+          id="logout"
+          type="button"
+          class="secondary"
+        >
+          Sign out
+        </button>
+
+
+        <details class="admin-menu">
+
+          <summary
+            aria-label="Open admin menu"
+            title="Admin menu"
+          >
+            ⋮
+          </summary>
+
+
+          <div class="admin-menu-box">
+
+            <div class="admin-menu-title">
+              ADMIN MENU
+            </div>
+
+
+            <a
+              class="admin-menu-link"
+              href="#customer-enquiry"
+            >
+              Customer Enquiry
+
+              <small>
+                View and manage customer bookings
+              </small>
+
+            </a>
+
+
+            <a
+              class="admin-menu-link"
+              href="#receipt-customizer"
+            >
+              Customize Receipt
+
+              <small>
+                Create a booking-specific receipt and email design
+              </small>
+
+            </a>
+
+
+            <a
+              class="admin-menu-link"
+              href="#destination-management"
+            >
+              Destinations / Albums
+
+              <small>
+                Create and manage tourist destinations
+              </small>
+
+            </a>
+
+
+            <a
+              class="admin-menu-link"
+              href="#package-editing"
+            >
+              Package Editing
+
+              <small>
+                Edit existing tour packages
+              </small>
+
+            </a>
+
+
+            <a
+              class="admin-menu-link"
+              href="#new-package"
+            >
+              New Package Adding System
+
+              <small>
+                Add a new tour package under a destination
+              </small>
+
+            </a>
+
+
+            <a
+              class="admin-menu-link"
+              href="#gallery-editor"
+            >
+              Gallery Editor
+
+              <small>
+                Add photos inside a destination album
+              </small>
+
+            </a>
+
+          </div>
+
+        </details>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         DASHBOARD HERO
+         =================================================== -->
+
+    <section class="dashboard-hero panel">
+
+      <div class="dashboard-hero-content">
+
+        <p class="eyebrow">
+          RHS TOUR AND TRAVELS
+        </p>
+
+        <h1>
+          Welcome to your Admin Dashboard
+        </h1>
+
+        <p class="dashboard-intro">
+          Manage customer enquiries, destinations,
+          tour packages, payments and your website gallery
+          from one place.
+        </p>
+
+      </div>
+
+
+      <div class="dashboard-hero-actions">
+
+        <button
+          id="refresh"
+          type="button"
+        >
+          Refresh Data
+        </button>
+
+      </div>
+
     </section>
-  </main>
-  <script src="admin.js"></script>
-</body></html>
+
+
+    <!-- ===================================================
+         CONTROL CENTER
+         =================================================== -->
+
+    <section class="panel control-center">
+
+      <div class="control-heading">
+
+        <div>
+
+          <p class="eyebrow">
+            CONTROL CENTER
+          </p>
+
+          <h2>
+            RHS Administration
+          </h2>
+
+          <p>
+            Your main management areas are shown below.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="control-grid">
+
+        <article class="control-card">
+
+          <div class="control-icon">
+            01
+          </div>
+
+          <div>
+
+            <h3>
+              Customer Enquiries
+            </h3>
+
+            <p>
+              Review bookings, customer information,
+              payment status and booking status.
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <article class="control-card">
+
+          <div class="control-icon">
+            02
+          </div>
+
+          <div>
+
+            <h3>
+              Destinations
+            </h3>
+
+            <p>
+              Create tourist destinations that work as
+              package groups and gallery albums.
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <article class="control-card">
+
+          <div class="control-icon">
+            03
+          </div>
+
+          <div>
+
+            <h3>
+              Tour Packages
+            </h3>
+
+            <p>
+              Add several tour packages under each
+              destination.
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <article class="control-card">
+
+          <div class="control-icon">
+            04
+          </div>
+
+          <div>
+
+            <h3>
+              Gallery
+            </h3>
+
+            <p>
+              Add destination-specific photos to your
+              website gallery.
+            </p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         BOOKING STATISTICS
+         =================================================== -->
+
+    <section class="stats">
+
+      <article class="panel stat-card">
+
+        <small>
+          Total enquiries
+        </small>
+
+        <strong id="total">
+          0
+        </strong>
+
+        <span>
+          All customer bookings
+        </span>
+
+      </article>
+
+
+      <article class="panel stat-card">
+
+        <small>
+          Pending
+        </small>
+
+        <strong id="pending">
+          0
+        </strong>
+
+        <span>
+          Waiting for action
+        </span>
+
+      </article>
+
+
+      <article class="panel stat-card">
+
+        <small>
+          Confirmed
+        </small>
+
+        <strong id="confirmed">
+          0
+        </strong>
+
+        <span>
+          Confirmed bookings
+        </span>
+
+      </article>
+
+
+      <article class="panel stat-card">
+
+        <small>
+          Cancelled
+        </small>
+
+        <strong id="cancelled">
+          0
+        </strong>
+
+        <span>
+          Cancelled bookings
+        </span>
+
+      </article>
+
+    </section>
+
+
+    <!-- ===================================================
+         CUSTOMER ENQUIRIES
+         =================================================== -->
+
+    <section
+      id="customer-enquiry"
+      class="panel"
+    >
+
+      <div class="table-head">
+
+        <div>
+
+          <p class="eyebrow">
+            CUSTOMER MANAGEMENT
+          </p>
+
+          <h2>
+            Customer enquiries
+          </h2>
+
+          <p>
+            Update each enquiry after contacting the customer.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <p
+        id="loadMessage"
+        class="message"
+        role="status"
+      ></p>
+
+
+      <div class="table-wrap booking-table-wrap">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>Reference</th>
+              <th>Customer</th>
+              <th>Package</th>
+              <th>Travel date</th>
+              <th>People</th>
+              <th>Payment</th>
+              <th>Transaction ID</th>
+              <th>Total</th>
+              <th>Received</th>
+              <th>Due</th>
+              <th>Payment Status</th>
+              <th>Booking Status</th>
+              <th>Actions</th>
+
+            </tr>
+
+          </thead>
+
+
+          <tbody id="bookingRows">
+
+            <tr>
+
+              <td colspan="13">
+                Loading…
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+
+      <p class="booking-table-note">
+        On a phone, swipe the booking table left or right to see all columns.
+      </p>
+
+    </section>
+
+
+
+
+    <!-- ===================================================
+         RECEIPT CUSTOMIZER
+         =================================================== -->
+
+    <section
+      id="receipt-customizer"
+      class="panel receipt-customizer-panel"
+    >
+
+      <div class="table-head">
+
+        <div>
+
+          <p class="eyebrow">
+            RECEIPT CUSTOMIZATION
+          </p>
+
+          <h2>
+            Customize Booking Receipt
+          </h2>
+
+          <p>
+            Customize the receipt presentation for one booking without changing the booking or payment data.
+          </p>
+
+        </div>
+
+      </div>
+
+      <form id="receiptCustomizationForm" class="receipt-customization-form">
+
+        <label>
+          Booking
+          <select id="receiptBookingSelect" required>
+            <option value="">Select a booking</option>
+          </select>
+        </label>
+
+        <div class="receipt-form-note">
+          Customer, package, travel date, payment and booking reference are always taken from the real booking record.
+        </div>
+
+        <label>
+          Receipt title
+          <input id="receiptTitle" maxlength="120" value="Payment Confirmed!">
+        </label>
+
+        <label>
+          Receipt subtitle
+          <input id="receiptSubtitle" maxlength="220" value="Your booking is confirmed and payment has been received.">
+        </label>
+
+        <label>
+          Header tagline
+          <input id="receiptTagline" maxlength="120" value="Explore • Travel • Discover">
+        </label>
+
+        <label>
+          Thank-you title
+          <input id="receiptThankYouTitle" maxlength="160" value="Thank you for choosing RHS TOUR & TRAVELS!">
+        </label>
+
+        <label>
+          Thank-you message
+          <textarea id="receiptThankYouMessage" maxlength="500">We appreciate your trust in us. We look forward to serving you on your journey.</textarea>
+        </label>
+
+        <label>
+          Custom note
+          <textarea id="receiptCustomNote" maxlength="700" placeholder="Optional note for this customer…"></textarea>
+        </label>
+
+        <label>
+          Terms / conditions
+          <textarea id="receiptTerms" maxlength="1000" placeholder="Optional terms or payment note…"></textarea>
+        </label>
+
+        <label>
+          Footer company name
+          <input id="receiptFooterName" maxlength="120" value="RHS TOUR & TRAVELS">
+        </label>
+
+        <label>
+          Footer tagline
+          <input id="receiptFooterTagline" maxlength="120" value="Explore • Travel • Discover">
+        </label>
+
+        <div class="receipt-checks">
+
+          <label class="receipt-check">
+            <input id="receiptShowEmail" type="checkbox" checked>
+            <span>Show customer email</span>
+          </label>
+
+          <label class="receipt-check">
+            <input id="receiptShowPayment" type="checkbox" checked>
+            <span>Show payment information</span>
+          </label>
+
+          <label class="receipt-check">
+            <input id="receiptShowReference" type="checkbox" checked>
+            <span>Show booking reference</span>
+          </label>
+
+          <label class="receipt-check">
+            <input id="receiptShowAmounts" type="checkbox">
+            <span>Show payment amounts</span>
+          </label>
+
+        </div>
+
+        <div class="receipt-customization-actions">
+          <button type="submit">Save Receipt Customization</button>
+          <button type="button" class="secondary" id="receiptPreviewButton">Save & Preview</button>
+          <button type="button" class="secondary" id="receiptResetButton">Reset to Default</button>
+        </div>
+
+        <p id="receiptCustomizationMessage" class="message" role="status"></p>
+
+      </form>
+
+    </section>
+
+    <!-- ===================================================
+         DESTINATION / ALBUM MANAGEMENT
+         =================================================== -->
+
+    <section
+      id="destination-management"
+      class="panel"
+    >
+
+      <div class="table-head">
+
+        <div>
+
+          <p class="eyebrow">
+            DESTINATION MANAGEMENT
+          </p>
+
+          <h2>
+            Tourist Destinations / Albums
+          </h2>
+
+          <p>
+            Create destinations such as Cox's Bazar,
+            Sreemangal and Bandarban. The same destination
+            can contain tour packages and gallery photos.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <form id="destinationForm">
+
+        <input
+          type="hidden"
+          id="destinationEditId"
+        >
+
+
+        <label>
+          Destination ID
+
+          <input
+            id="destinationId"
+            placeholder="example: coxs-bazar"
+            required
+          >
+
+        </label>
+
+
+        <label>
+          Destination Name
+
+          <input
+            id="destinationName"
+            placeholder="Cox's Bazar"
+            required
+          >
+
+        </label>
+
+
+        <label>
+          Destination Image URL
+
+          <input
+            id="destinationImage"
+            type="url"
+            placeholder="https://..."
+          >
+
+        </label>
+
+
+        <label>
+          Description
+
+          <textarea
+            id="destinationDescription"
+            rows="4"
+            placeholder="Describe this destination..."
+          ></textarea>
+
+        </label>
+
+
+        <div>
+
+          <button
+            type="submit"
+            id="destinationSave"
+          >
+            Add Destination
+          </button>
+
+
+          <button
+            type="button"
+            id="destinationCancel"
+            class="secondary"
+          >
+            Clear
+          </button>
+
+        </div>
+
+
+        <p
+          id="destinationMessage"
+          class="message"
+        ></p>
+
+      </form>
+
+
+      <div
+        id="destinationRows"
+        class="destination-list"
+      ></div>
+
+    </section>
+
+
+    <!-- ===================================================
+         PACKAGE MANAGEMENT
+         =================================================== -->
+
+    <section
+      id="package-editing"
+      class="panel"
+    >
+
+      <div class="table-head">
+
+        <div>
+
+          <p class="eyebrow">
+            PACKAGE MANAGEMENT
+          </p>
+
+          <h2>
+            Tour Packages
+          </h2>
+
+          <p>
+            Add and manage packages under a destination.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div id="new-package">
+
+        <form id="packageForm">
+
+          <input
+            type="hidden"
+            id="packageEditId"
+          >
+
+
+          <label>
+            Destination
+
+            <select
+              id="packageDestination"
+              required
+            >
+
+              <option value="">
+                Select destination
+              </option>
+
+            </select>
+
+          </label>
+
+
+          <label>
+            Package ID / Code
+
+            <input
+              id="packageId"
+              placeholder="example: coxs-day-01"
+              required
+            >
+
+          </label>
+
+
+          <label>
+            Package Name
+
+            <input
+              id="packageName"
+              placeholder="Cox's Bazar Day Tour"
+              required
+            >
+
+          </label>
+
+
+          <label>
+            Category
+
+            <select id="packageCategory">
+
+              <option value="hill">
+                Hill
+              </option>
+
+              <option value="water">
+                Water
+              </option>
+
+              <option value="adventure">
+                Adventure
+              </option>
+
+              <option value="beach">
+                Beach
+              </option>
+
+            </select>
+
+          </label>
+
+
+          <label>
+            Price
+
+            <input
+              id="packagePrice"
+              type="number"
+              min="0"
+              placeholder="1500"
+            >
+
+          </label>
+
+
+          <label>
+            Old Price
+
+            <input
+              id="packageOldPrice"
+              type="number"
+              min="0"
+              placeholder="1800"
+            >
+
+          </label>
+
+
+          <label>
+            Tag
+
+            <input
+              id="packageTag"
+              placeholder="POPULAR ESCAPE"
+            >
+
+          </label>
+
+
+          <label>
+            Price Label
+
+            <input
+              id="packagePriceLabel"
+              value="From"
+              placeholder="From"
+            >
+
+          </label>
+
+
+          <label>
+            Image URL
+
+            <input
+              id="packageImage"
+              type="url"
+              placeholder="https://..."
+              required
+            >
+
+          </label>
+
+
+          <label>
+
+            Description
+
+            <textarea
+              id="packageDescription"
+              rows="4"
+              placeholder="Describe this tour..."
+              required
+            ></textarea>
+
+          </label>
+
+
+          <div>
+
+            <button
+              type="submit"
+              id="packageSave"
+            >
+              Add Package
+            </button>
+
+
+            <button
+              type="button"
+              id="packageCancel"
+              class="secondary"
+            >
+              Clear
+            </button>
+
+          </div>
+
+
+          <p
+            id="packageMessage"
+            class="message"
+          ></p>
+
+        </form>
+
+      </div>
+
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>Package</th>
+              <th>Destination</th>
+              <th>Price</th>
+              <th>Category</th>
+              <th>Actions</th>
+
+            </tr>
+
+          </thead>
+
+
+          <tbody id="packageRows">
+
+            <tr>
+
+              <td colspan="5">
+                Loading packages…
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         GALLERY MANAGEMENT
+         =================================================== -->
+
+    <section
+      id="gallery-editor"
+      class="panel"
+    >
+
+      <div class="table-head">
+
+        <div>
+
+          <p class="eyebrow">
+            WEBSITE CONTENT
+          </p>
+
+          <h2>
+            Gallery Editor
+          </h2>
+
+          <p>
+            Add photos inside a destination album.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <form id="galleryForm">
+
+        <input
+          type="hidden"
+          id="galleryEditId"
+        >
+
+
+        <label>
+          Destination / Album
+
+          <select
+            id="galleryDestination"
+            required
+          >
+
+            <option value="">
+              Select destination
+            </option>
+
+          </select>
+
+        </label>
+
+
+        <label>
+          Image URL
+
+          <input
+            id="galleryImage"
+            type="url"
+            placeholder="https://..."
+            required
+          >
+
+        </label>
+
+
+        <label>
+          Caption
+
+          <input
+            id="galleryCaption"
+            placeholder="Beautiful beach view"
+            required
+          >
+
+        </label>
+
+
+        <div>
+
+          <button
+            type="submit"
+            id="gallerySave"
+          >
+            Add Photo
+          </button>
+
+
+          <button
+            type="button"
+            id="galleryCancel"
+            class="secondary"
+          >
+            Clear
+          </button>
+
+        </div>
+
+
+        <p
+          id="galleryMessage"
+          class="message"
+        ></p>
+
+      </form>
+
+
+      <div
+        id="galleryRows"
+        class="gallery-admin"
+      ></div>
+
+    </section>
+
+
+    <!-- ===================================================
+         FOOTER
+         =================================================== -->
+
+    <p class="foot">
+
+      Customer details are private.
+      Only authorized staff should access this page.
+
+    </p>
+
+  </section>
+
+</main>
+
+
+<script src="admin.js"></script>
+
+
+<script>
+
+  const adminMenu =
+    document.querySelector(".admin-menu");
+
+  document
+    .querySelectorAll(".admin-menu-link")
+    .forEach(function(link){
+
+      link.addEventListener(
+        "click",
+        function(){
+
+          if(adminMenu){
+            adminMenu.removeAttribute("open");
+          }
+
+        }
+      );
+
+    });
+
+</script>
+
+</body>
+            </html>
